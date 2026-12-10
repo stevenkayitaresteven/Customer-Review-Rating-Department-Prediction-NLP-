@@ -3,8 +3,7 @@
 Usage, from the repository root (print.js needs Node.js with the ``playwright`` package and Chromium)::
 
     python docs/final_report/build.py . reports/metrics.json /tmp/final_report.html reports/figures docs/final_report/extra.json
-    node docs/final_report/print.js /tmp/final_report.html "$PWD/docs/Final_Project_Report.pdf" \
-        "Customer Review Rating &amp; Department Prediction – Final Report"
+    node docs/final_report/print.js /tmp/final_report.html "$PWD/docs/Final_Project_Report.pdf"
 
 Tables and most numbers come from the metrics file. The commentary paragraphs and the example output
 in ``extra.json`` were written for the current training run: check them again after retraining.
@@ -83,18 +82,30 @@ best_base = m["baselines"][-1]
 parts: list[str] = []
 P = parts.append
 
-# --------------------------------------------------------------------------- header
+# --------------------------------------------------------------------------- title page
+STAGES_DONE, STAGES_TOTAL = 5, 5
+bar = "".join(f'<span class="{"done" if k < STAGES_DONE else ""}"></span>' for k in range(STAGES_TOTAL))
 P(f"""
-<h1>Final Project Report</h1>
-<p class="subtitle">Customer Review Rating &amp; Department Prediction (NLP)</p>
-<table class="meta"><tbody>
-<tr><td>Student</td><td>Kayitare Steven</td></tr>
-<tr><td>Team member</td><td>IGIRANEZA Justin</td></tr>
-<tr><td>Institution</td><td>Kyungdong University, Global Campus – Artificial Intelligence</td></tr>
-<tr><td>Report date</td><td>{e(EXTRA.get('date', 'December 10, 2026'))}</td></tr>
-<tr><td>Dataset</td><td>Amazon Customer Reviews (Amazon Reviews 2023 release, {len(d['categories'])} product categories)</td></tr>
-<tr><td>Status</td><td>Complete – 5 of 5 stages completed</td></tr>
-</tbody></table>
+<section class="cover">
+ <div class="band top"></div>
+ <div class="inner">
+  <div class="cv-inst">Kyungdong University, Global Campus</div>
+  <div class="cv-dept">Artificial Intelligence</div>
+  <div class="cv-rule"></div>
+  <div class="cv-accent"></div>
+  <h1 class="cv-title">Customer Review Rating &amp;<br>Department Prediction (NLP)</h1>
+  <div class="cv-details">
+   <div class="cv-field"><div class="cv-label">Student</div><div class="cv-value">Kayitare Steven</div></div>
+   <div class="cv-field"><div class="cv-label">Team member</div><div class="cv-value">IGIRANEZA Justin</div></div>
+   <div class="cv-field"><div class="cv-label">Dataset</div><div class="cv-value">Amazon Customer Reviews</div>
+     <div class="cv-sub">Amazon Reviews 2023 release, {len(d['categories'])} product categories</div></div>
+   <div class="cv-field"><div class="cv-label">Report date</div><div class="cv-value">{e(EXTRA.get('date', 'December 10, 2026'))}</div></div>
+   <div class="cv-field wide"><div class="cv-label">Status</div><div class="cv-value">Complete – {STAGES_DONE} of {STAGES_TOTAL} stages completed</div>
+     <div class="cv-bar">{bar}</div></div>
+  </div>
+ </div>
+ <div class="band bottom"></div>
+</section>
 """)
 
 # --------------------------------------------------------------------------- 1 overview
@@ -189,7 +200,8 @@ P(table(
 P("""<p class="note">The hand labels were written by one annotator, the AI assistant that built the system, following written
 labelling rules; they have not yet been checked by a second, human annotator.</p>""")
 P(table(
-    ["Derived feedback type", "Share of training reviews"], [[k, pct(v)] for k, v in d["derived_feedback"].items()], num_cols=(1,)
+    ["Derived feedback type", "Share of training reviews"], [[k, pct(v)] for k, v in d["derived_feedback"].items()], num_cols=(1,),
+    cls="keep",
 ))
 
 # --------------------------------------------------------------------------- 5 models
@@ -320,9 +332,9 @@ if comp["training_data"]:
             ("gold_amazon primary_acc", "Hand-labelled Amazon: primary dept. acc."), ("gold_amazon issues_micro_f1", "Hand-labelled Amazon: issues micro-F1")]
     for k, label in keys:
         rows.append([label] + [f3(row.get(k)) for row in comp["training_data"]])
-    P(f"""<h3>8.2 Which training data?</h3>
+    P(f"""<div class="keep"><h3>8.2 Which training data?</h3>
 <p>The first prototype was trained on generated (synthetic) reviews. The same architecture was trained three ways:</p>
-{table(["Metric"] + [row['training data'] for row in comp['training_data']], rows, num_cols=(1, 2, 3))}""")
+{table(["Metric"] + [row['training data'] for row in comp['training_data']], rows, num_cols=(1, 2, 3))}</div>""")
     for para in EXTRA.get("training_data", []):
         P(f"<p>{para}</p>")
 

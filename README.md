@@ -253,7 +253,7 @@ column and whichever of these labels you have:
 
 ## Results
 
-Final project report (PDF, 11 pages): [`docs/Final_Project_Report.pdf`](docs/Final_Project_Report.pdf).
+Final project report (PDF, 12 pages): [`docs/Final_Project_Report.pdf`](docs/Final_Project_Report.pdf).
 Training report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
 cross-validation curves and per-class plots in [`reports/figures/`](reports/figures/) and every number in
 `reports/metrics.json`. Reproduce with `python -m review_nlp train` (seed 42).
