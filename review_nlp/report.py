@@ -184,8 +184,12 @@ def render_training_report(m: dict) -> str:
 
     add("\n### 7.2 All tasks against the hand labels (Amazon gold)\n")
     add(
+        "The last column scores the labelling functions that produced the training labels. For feedback type they also read the "
+        "customer's stars, which the model never sees, so that comparison favours them.\n"
+    )
+    add(
         _table(
-            ["Task", "Metric", "Model", "Labelling functions alone"],
+            ["Task", "Metric", "Model (text only)", "Labelling functions alone"],
             [
                 ["Rating (vs. stars)", "accuracy / MAE", f"{g['rating']['accuracy']:.3f} / {g['rating']['mae']:.3f}", "–"],
                 ["Feedback type", "accuracy / macro-F1", f"{g['feedback_type']['accuracy']:.3f} / {g['feedback_type']['macro_f1']:.3f}",

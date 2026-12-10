@@ -11,25 +11,26 @@ attached to it. For every review it:
 4. **extracts the specific issues** raised (late delivery, slow response, hidden fees, ...), each with the
    clause that mentions it as evidence.
 
-It uses text preprocessing, TF-IDF features, lexicon-based (aspect-level) sentiment analysis and
-supervised classification (scikit-learn), plus a negation-aware rule engine.
+It is trained on **Amazon customer reviews** (Amazon Reviews 2023) and uses text preprocessing, TF-IDF
+features, lexicon-based (aspect-level) sentiment analysis and supervised classification (scikit-learn),
+plus a negation-aware rule engine. A small web app stores every analysed review in **MySQL**.
 
 ```text
 $ python -m review_nlp predict "The product is excellent, but delivery was late and customer service took a long time to respond." --stars 5
 
-Text-derived rating : ★★★☆☆ 3/5 (expected 2.15) | customer gave 5/5  <-- DISCREPANCY
+Text-derived rating : ★☆☆☆☆ 1/5 (expected 2.649) | customer gave 5/5  <-- DISCREPANCY
 Feedback type       : mixed
 Overall sentiment   : -0.65
 Primary department  : Delivery
 Departments         :
+    Delivery             p=1.00  sentiment -0.36  issues: late_delivery
     Customer Service     p=1.00  sentiment -0.42  issues: slow_response
-    Delivery             p=0.99  sentiment -0.36  issues: late_delivery
-    Product              p=0.95  sentiment +0.64
+    Product              p=0.48  sentiment +0.64
 Issues              :
-    - Slow response [Customer Service] conf=0.97 (model+rules)
-        evidence: "customer service took a long time to respond"
-    - Late delivery [Delivery] conf=0.95 (model+rules)
+    - Late delivery [Delivery] conf=0.55 (rules)
         evidence: "delivery was late"
+    - Slow response [Customer Service] conf=0.50 (rules)
+        evidence: "customer service took a long time to respond"
 Aspects (clause-level):
     + Product              +0.64  The product is excellent
     - Delivery             -0.36  delivery was late
@@ -37,7 +38,8 @@ Aspects (clause-level):
 ```
 
 The five stars hide two complaints. The text shows that Delivery should act first, with Customer
-Service close behind, and the Product team gets praise.
+Service close behind, and the Product team gets praise. The rating model is torn between 1 star (35%)
+and 3 stars (28%), which is why the expected rating (2.6) is shown next to the most likely one.
 
 ## Web app: type a review, store the analysis in MySQL
 
