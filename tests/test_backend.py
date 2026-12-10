@@ -1,6 +1,7 @@
 """Backend tests: credentials parsing, storage (SQLite stands in for MySQL) and the HTTP API."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -11,8 +12,9 @@ from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import create_engine  # noqa: E402
 from sqlalchemy.pool import StaticPool  # noqa: E402
 
+from backend.__main__ import connection_hint  # noqa: E402
 from backend.app import create_app  # noqa: E402
-from backend.config import ConfigError, config_from_mapping, load_config  # noqa: E402
+from backend.config import ConfigError, DatabaseConfig, config_from_mapping, load_config  # noqa: E402
 from backend.db import ReviewStore  # noqa: E402
 
 from .conftest import SPEC_EXAMPLE  # noqa: E402
@@ -49,6 +51,32 @@ def test_database_url_and_errors(tmp_path):
         config_from_mapping({"MYSQL_HOST": "h", "MYSQL_DATABASE": "d"})
     with pytest.raises(ConfigError, match="not found"):
         load_config(tmp_path / "missing.env")
+
+
+def test_example_values_are_rejected(tmp_path):
+    path = tmp_path / "db_credentials.env"
+    path.write_text((Path(__file__).parents[1] / "db_credentials.example.env").read_text())
+    with pytest.raises(ConfigError, match="MYSQL_USER and MYSQL_PASSWORD"):
+        load_config(path)
+    path.write_text("MYSQL_USER=reviewer\nMYSQL_PASSWORD=your_mysql_password\nMYSQL_DATABASE=d\n")
+    with pytest.raises(ConfigError, match="example value for MYSQL_PASSWORD"):
+        load_config(path)
+
+
+def test_connection_hints(tmp_path):
+    class FakeDriverError(Exception):
+        pass
+
+    class FakeSQLAlchemyError(Exception):
+        def __init__(self, code):
+            self.orig = FakeDriverError(code, "message")
+
+    cfg = DatabaseConfig(user="reviewer", database="reviews")
+    path = tmp_path / "creds.env"
+    assert "MYSQL_PASSWORD" in connection_hint(FakeSQLAlchemyError(1045), cfg, path)
+    assert "GRANT ALL PRIVILEGES ON `reviews`.* TO 'reviewer'@'localhost'" in connection_hint(FakeSQLAlchemyError(1044), cfg, path)
+    assert "systemctl start mysql" in connection_hint(FakeSQLAlchemyError(2003), cfg, path)
+    assert connection_hint(FakeSQLAlchemyError(9999), cfg, path) is None
 
 
 def test_config_path_from_environment(tmp_path, monkeypatch):

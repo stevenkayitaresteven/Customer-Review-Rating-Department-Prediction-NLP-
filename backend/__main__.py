@@ -11,9 +11,31 @@ import logging
 import sys
 from pathlib import Path
 
-from .config import DEFAULT_CONFIG_FILE, ENV_VAR, ConfigError, load_config, resolve_config_path
+from .config import DEFAULT_CONFIG_FILE, ENV_VAR, ConfigError, DatabaseConfig, load_config, resolve_config_path
 
 DEFAULT_MODEL = "models/review_analyzer.joblib"
+
+
+def connection_hint(exc: BaseException, config: DatabaseConfig, config_path: Path) -> str | None:
+    """A next step for the common MySQL connection errors, or None."""
+    orig = getattr(exc, "orig", exc)
+    code = (getattr(orig, "args", None) or [None])[0]
+    if code == 1045:  # Access denied for user (wrong user name or password)
+        return (
+            f"MySQL refused the user name or password. Check MYSQL_USER and MYSQL_PASSWORD in {config_path}, "
+            "or create that MySQL user first (README, step 3)."
+        )
+    if code == 1044:  # Access denied for user to database
+        return (
+            f"The MySQL user may not use the database {config.database!r}. As a MySQL admin, run:\n"
+            f"    GRANT ALL PRIVILEGES ON `{config.database}`.* TO '{config.user}'@'localhost';"
+        )
+    if code == 2003:  # Can't connect to MySQL server
+        return (
+            f"No MySQL server answered at {config.host}:{config.port}. Is it running? On Ubuntu:\n"
+            "    sudo systemctl start mysql"
+        )
+    return None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -65,6 +87,9 @@ def main(argv: list[str] | None = None) -> int:
         store = ReviewStore.from_config(config, create_database=not args.no_create_database)
     except SQLAlchemyError as exc:
         print(f"error: cannot connect to {config.describe()}: {exc.__class__.__name__}: {getattr(exc, 'orig', exc)}", file=sys.stderr)
+        hint = connection_hint(exc, config, resolve_config_path(args.db_config))
+        if hint:
+            print(hint, file=sys.stderr)
         return 1
     print(f"Loading model from {model_path} ...")
     model = ReviewAnalyzer.load(model_path)

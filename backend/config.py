@@ -41,6 +41,10 @@ KEY_ALIASES: dict[str, tuple[str, ...]] = {
 }
 
 
+#: Values in db_credentials.example.env that must be replaced before the file is used.
+PLACEHOLDERS: dict[str, str] = {"user": "your_mysql_user", "password": "your_mysql_password"}
+
+
 class ConfigError(RuntimeError):
     """The credentials file is missing or incomplete."""
 
@@ -156,4 +160,12 @@ def load_config(path: str | os.PathLike | None = None) -> DatabaseConfig:
             f"Database credentials file not found: {resolved}. Copy db_credentials.example.env to "
             f"{DEFAULT_CONFIG_FILE} and fill it in, or point --db-config / {ENV_VAR} at your own file."
         )
-    return config_from_mapping(_read_file(resolved))
+    config = config_from_mapping(_read_file(resolved))
+    unfilled = [f"MYSQL_{name.upper()}" for name, value in PLACEHOLDERS.items() if getattr(config, name) == value]
+    if unfilled:
+        raise ConfigError(
+            f"{resolved} still has the example value for {' and '.join(unfilled)}. Open the file in a text "
+            f"editor (for example: nano {resolved}) and put in the MySQL user and password you use. "
+            "If you have no MySQL user yet, README step 3 shows how to create one."
+        )
+    return config
