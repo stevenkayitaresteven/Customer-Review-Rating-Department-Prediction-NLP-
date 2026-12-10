@@ -43,6 +43,30 @@ def load_or_generate(data_path: str | None, n_synthetic: int, seed: int, save_to
     return df
 
 
+def split_train_test(df: pd.DataFrame, test_size: float = 0.2, seed: int = 42) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The train/test split used by every training entry point (stratified by rating when possible)."""
+    stratify = df["rating"] if "rating" in df and df["rating"].notna().all() else None
+    train, test = train_test_split(df, test_size=test_size, random_state=seed, stratify=stratify)
+    return train.reset_index(drop=True), test.reset_index(drop=True)
+
+
+def train_model(
+    data_path: str | None = None,
+    n_synthetic: int = 8000,
+    seed: int = 42,
+    test_size: float = 0.2,
+    model_path: str | None = "models/review_analyzer.joblib",
+) -> ReviewAnalyzer:
+    """Fit the analyser on the same training split as :func:`train_and_evaluate`, without
+    the evaluation and report. Used by the demo when no saved model is available."""
+    df = load_or_generate(data_path, n_synthetic, seed, save_to=None)
+    train, _ = split_train_test(df, test_size=test_size, seed=seed)
+    model = ReviewAnalyzer().fit(train)
+    if model_path:
+        model.save(model_path)
+    return model
+
+
 def train_and_evaluate(
     data_path: str | None = None,
     n_synthetic: int = 8000,
@@ -63,9 +87,7 @@ def train_and_evaluate(
     log = print if verbose else (lambda *a, **k: None)
     t0 = time.perf_counter()
     df = load_or_generate(data_path, n_synthetic, seed, save_data_to)
-    stratify = df["rating"] if "rating" in df and df["rating"].notna().all() else None
-    train, test = train_test_split(df, test_size=test_size, random_state=seed, stratify=stratify)
-    train, test = train.reset_index(drop=True), test.reset_index(drop=True)
+    train, test = split_train_test(df, test_size=test_size, seed=seed)
     log(f"Data: {len(train)} train / {len(test)} test reviews")
 
     eval_sets = {"test": test}
