@@ -47,7 +47,7 @@ A small web app does the four predictions for a review you type and **saves ever
 database**: the frontend is a plain HTML/JS page (`frontend/`), the backend a FastAPI service
 (`backend/`) that loads the trained model and writes to MySQL with SQLAlchemy.
 
-![Web app: a review with 5 stars analysed as 2/5 from the text, mixed feedback, routed to Delivery, issues Late delivery and Slow response, saved to MySQL, and the table of saved reviews below](docs/web_app.png)
+![Web app: a review with 5 stars analysed as 1/5 from the text, mixed feedback, routed to Delivery, issues Late delivery and Slow response, saved to MySQL, and the table of saved reviews below](docs/web_app.png)
 
 ### 1. Install
 
@@ -185,7 +185,7 @@ negation-aware regex rules (19 issues) ─────────────�
 | Rating | `models.py` | Multinomial logistic regression over TF-IDF + sentiment. It returns the argmax rating, the full distribution and an expected rating. If `stars_given` is supplied and the two differ by ≥ 2 stars, the review is flagged as a **discrepancy**. |
 | Feedback type | `models.py` | Logistic regression, followed by two **consistency rules**: a review that raises an issue is not purely positive, and a "negative" review that clearly praises an untroubled department is mixed. |
 | Departments | `models.py` | One-vs-rest logistic regression (multi-label). The result is united with the departments of detected issues and with confident clause-level aspects. |
-| Issues | `rules.py`, `models.py` | **Hybrid** extraction. About 180 hand-written, negation-aware regular expressions with veto patterns: "the reset *link* doesn't work" is not a defective product, and "the return *label* never arrived" is not a lost parcel. Their high precision is combined with a one-vs-rest classifier that catches paraphrases the rules miss. Every issue gets an evidence clause. |
+| Issues | `rules.py`, `models.py` | **Hybrid** extraction. 208 hand-written, negation-aware regular expressions with veto patterns: "the reset *link* doesn't work" is not a defective product, and "the return *label* never arrived" is not a lost parcel. Their high precision is combined with a one-vs-rest classifier that catches paraphrases the rules miss. Every issue gets an evidence clause. |
 | Aspects & primary department | `models.py` | A clause classifier assigns each clause to a department (or `General`) and the lexicon scores its sentiment. The primary department is the one with the highest *concern*: issue confidence plus negativity. **Customer Service is demoted when another department also has a complaint**, because people usually contact support *because of* a problem elsewhere. Near-ties go to the department mentioned first. |
 
 All heads share one TF-IDF representation, so training is a single pass over the data.
@@ -253,11 +253,42 @@ column and whichever of these labels you have:
 
 ## Results
 
-Full report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
+Final project report (PDF, 11 pages): [`docs/Final_Project_Report.pdf`](docs/Final_Project_Report.pdf).
+Training report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
 cross-validation curves and per-class plots in [`reports/figures/`](reports/figures/) and every number in
 `reports/metrics.json`. Reproduce with `python -m review_nlp train` (seed 42).
 
-_The results table is added once the Amazon training run finishes._
+**Amazon test split** (7,952 reviews; the rating is predicted from the text and compared with the
+customer's stars): accuracy 0.650, macro-F1 0.446, mean absolute error 0.53 stars, within one star 0.887,
+quadratic weighted kappa 0.707.
+
+**Hand-labelled sets** (all four tasks; the Amazon gold set is not used to train the models or choose hyperparameters):
+
+| set | n | rating acc | rating macro-F1 | rating MAE | within ±1 | feedback macro-F1 | dept micro-F1 | primary dept acc | issue micro-F1 |
+|---|---|---|---|---|---|---|---|---|---|
+| **Amazon reviews, labelled by hand** | **160** | **0.594** | **0.436** | **0.588** | **0.869** | **0.720** | **0.854** | **0.669** | **0.532** |
+| hand-written service reviews (prototype holdout) | 50 | 0.560 | 0.505 | 0.620 | 0.900 | 0.775 | 0.667 | 0.520 | 0.407 |
+
+What the numbers say:
+
+- **Rating.** The model is within one star of the customer 87–89% of the time. The largest group of
+  misses is 5-star reviews whose text reads as 4 stars (28% of misses), then 4 read as 5 (12%). Where the
+  text and the stars are 2+ stars apart (11% of the test set), the review is flagged; in 7.5% the text
+  reads worse than the stars.
+- **Text features matter.** On validation, word + character TF-IDF with sentiment features beats word
+  TF-IDF alone (rating macro-F1 0.453 vs 0.391; feedback 0.737 vs 0.689) and the majority baseline
+  (0.158 / 0.279).
+- **Feedback type is the weakest point.** The labelling functions used for training read the stars, and
+  a rule that uses *only* the stars (1–2 negative, 3 mixed, 4–5 positive) scores 0.771 macro-F1 on the
+  gold set, above the text model's 0.720. The model over-predicts *mixed* (recall 77%, precision 46%):
+  a 5-star review with sizing advice reads as mixed to it.
+- **Departments** reach 0.854 micro-F1. Picking the single *primary* department is harder (0.669),
+  below the labelling functions' 0.713.
+- **Issues** are precise but miss many mentions (precision 0.81, recall 0.40). The hand-written rules
+  do most of the work; the learned issue classifier adds little (recall 0.16 on its own).
+- **Training data.** The first prototype, trained on synthetic reviews only, has twice the rating error
+  on Amazon (MAE 1.05 vs 0.53) and much lower feedback macro-F1 (0.53 vs 0.72). It still does better on
+  the short hand-written holdout (primary department 0.78 vs 0.52), whose style it was built to match.
 
 ---
 
@@ -291,7 +322,7 @@ data/
   gold_amazon.jsonl   160 hand-labelled Amazon reviews (ids and labels only)
   gold_dev.jsonl, gold_holdout.jsonl   hand-written service reviews from the prototype
 reports/              TRAINING_REPORT.md, metrics.json, predictions, figures
-docs/                 screenshots and the final project report (PDF)
+docs/                 web app screenshot, Final_Project_Report.pdf and its builder (final_report/)
 tests/                pytest suite
 ```
 

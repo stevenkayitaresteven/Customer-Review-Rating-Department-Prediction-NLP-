@@ -1,0 +1,161 @@
+review_id,category,predicted_rating,expected_rating,stars_given,rating_discrepancy,feedback_type,sentiment_compound,departments,primary_department,issues,issue_labels,true_rating,true_feedback_type,true_departments,true_primary_department,true_issues
+b5902411a2a7a188,Subscription_Boxes,1,1.668,4,True,mixed,0.7968,Product|Delivery,Product,poor_quality,Poor quality,4,negative,Product,Product,poor_quality|defective_product
+03540dcb2d45a212,Electronics,2,3.007,4,True,mixed,0.0258,Billing & Payments|Product,Product,poor_quality,Poor quality,4,negative,Product|Billing & Payments,Product,poor_quality
+e31af3f9dbcf928a,Gift_Cards,5,4.924,5,False,positive,0.7351,Delivery,Delivery,,,5,positive,Product|Delivery,Product,
+d7bb8d0eb42cf89c,Appliances,5,4.76,5,False,positive,0.4215,Product,Product,,,5,positive,Product,Product,
+a4895263e753a90b,Software,2,1.763,1,False,negative,-0.7096,Product,Product,,,1,negative,Product|Billing & Payments,Product,poor_quality
+c7da6a3abbb15506,Software,4,4.092,5,False,positive,0.4404,Website & App|Product,Website & App,,,5,positive,Website & App,Website & App,
+f90ec4b633eab261,Clothing_Shoes_and_Jewelry,4,3.861,5,False,mixed,0.4389,Product,Product,,,5,positive,Product,Product,
+49cf61317c88d8ce,Software,5,4.119,5,False,mixed,0.27,Product|Website & App,Website & App,,,5,positive,Website & App,Website & App,
+d3b37485f323c08c,Subscription_Boxes,4,4.315,5,False,positive,0.8016,Product,Product,,,5,positive,Product,Product,
+20086cdff2384a61,Software,1,1.785,1,False,negative,0.0,Website & App,Website & App,,,1,negative,Product,Product,
+21813fa85f7df32f,Subscription_Boxes,5,4.911,5,False,positive,0.5093,Product,Product,,,5,positive,Product,Product,
+9d9c732937845c4d,Electronics,5,4.672,5,False,positive,0.7628,Product,Product,,,5,positive,Product,Product,
+948f6b629b579ce5,Clothing_Shoes_and_Jewelry,4,3.861,4,False,positive,0.9468,Product|Billing & Payments,Product,,,4,mixed,Product,Product,
+9dfbb8d4c74e79ec,Appliances,4,4.072,5,False,positive,0.8479,Billing & Payments|Product,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+9dc8855e9d924e3f,Electronics,5,4.598,5,False,positive,0.2724,Product,Product,,,5,positive,Product,Product,
+207e8fc5d2dd7fc6,Clothing_Shoes_and_Jewelry,5,4.869,5,False,positive,0.9551,Billing & Payments|Product,Product,,,5,positive,Product|Billing & Payments,Product,
+d5a6d591722b20bc,Software,3,2.443,3,False,mixed,0.2263,Product,Product,,,3,mixed,Product,Product,
+3fa2b4e6bf0ba90b,Gift_Cards,5,4.817,5,False,positive,0.743,Delivery,Delivery,,,5,positive,Product|Delivery,Product,
+8750192bbea3d7ec,Software,3,2.97,5,True,mixed,-0.5719,Product,Product,,,5,positive,Product,Product,
+e30b9ef32e5e1c59,Cell_Phones_and_Accessories,3,3.29,5,True,mixed,0.6432,Billing & Payments|Product,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+54cd2c4a4c993797,Software,1,1.164,1,False,negative,0.0,Product,Product,,,1,negative,Product,Product,defective_product
+17ae46a97c74452e,Subscription_Boxes,3,2.458,5,True,mixed,0.1134,Product|Website & App,Product,,,5,mixed,Product|Website & App,Website & App,login_problem
+6138641b0cb7068c,Gift_Cards,5,4.963,4,False,positive,0.8122,Product,Product,,,4,positive,Product,Product,
+8b243cecfa5262b1,Gift_Cards,5,4.308,5,False,positive,0.6705,Product,Product,,,5,positive,Website & App,Website & App,
+3e6a5c620b7c5a1f,Cell_Phones_and_Accessories,3,3.159,5,True,negative,0.0,Product,Product,,,5,positive,Product,Product,
+9507266c0ab1e8ec,Clothing_Shoes_and_Jewelry,5,4.746,4,False,positive,0.9153,Billing & Payments|Product,Billing & Payments,,,4,positive,Product|Billing & Payments,Product,
+9b14cae69f80ef1e,Electronics,3,3.215,3,False,mixed,0.7243,Product|Billing & Payments,Product,,,3,mixed,Product|Billing & Payments,Product,poor_quality
+ab4ae247ba542ad3,Subscription_Boxes,5,4.477,5,False,positive,0.971,Product|Delivery,Product,,,5,positive,Product,Product,
+70a3fcab60a0aeb7,Software,1,1.455,1,False,negative,-0.4215,Website & App,Website & App,app_crash,App / website crash,1,negative,Website & App,Website & App,app_crash
+16433f8e9cf78ffd,Cell_Phones_and_Accessories,1,1.099,1,False,negative,-0.5994,Product,Product,poor_quality|defective_product,Poor quality; Defective product,1,negative,Product,Product,defective_product|poor_quality
+68e00df8e3961e07,Electronics,5,4.862,5,False,positive,0.0,Product,Product,,,5,positive,Product,Product,
+e2579af294fb1027,Software,2,2.321,1,False,mixed,-0.5849,Product,Product,,,1,negative,Product|Billing & Payments,Billing & Payments,hidden_fees
+6bae12729d932d46,Subscription_Boxes,2,2.304,3,False,mixed,-0.1263,Billing & Payments|Product,Billing & Payments,,,3,mixed,Product|Billing & Payments,Billing & Payments,
+78d3559e13ca6cc3,Cell_Phones_and_Accessories,5,4.535,5,False,positive,0.7569,Product|Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+a0269b19c240c033,Electronics,5,4.523,5,False,positive,0.8519,Product,Product,,,5,positive,Product,Product,
+a657a0d8bb758113,Cell_Phones_and_Accessories,5,4.904,5,False,positive,0.6249,Billing & Payments|Product,Billing & Payments,,,5,positive,Product|Billing & Payments,Billing & Payments,
+58e633cc2691f97e,Subscription_Boxes,5,4.868,5,False,positive,0.6249,Product,Product,,,5,positive,Product,Product,
+65074a64b0936344,Gift_Cards,1,3.123,1,False,positive,0.0,Product,Product,,,1,negative,Billing & Payments,Billing & Payments,
+610e36da8972b206,Electronics,5,4.66,5,False,positive,0.3818,Product,Product,,,5,positive,Product,Product,
+13e88f87675d312c,Gift_Cards,5,4.728,5,False,positive,0.3182,Delivery|Product,Delivery,,,5,positive,Product|Delivery,Product,
+1dd64088aeb02744,Software,1,2.058,2,False,mixed,-0.2023,Website & App|Product,Website & App,,,2,negative,Product,Product,poor_quality
+3be54f779fc79975,Subscription_Boxes,4,3.388,4,False,mixed,0.7717,Billing & Payments|Product,Billing & Payments,,,4,mixed,Product|Billing & Payments,Billing & Payments,
+ca5e5a971418db3f,Cell_Phones_and_Accessories,5,4.523,5,False,positive,0.6908,Product,Product,,,5,positive,Product,Product,
+76c02ae28c4409f5,Electronics,4,3.812,4,False,mixed,0.7096,Product|Billing & Payments,Product,,,4,mixed,Product|Billing & Payments,Product,poor_quality
+c10abee08c2f3c0b,Software,1,1.156,1,False,negative,-0.3412,Website & App|Billing & Payments,Website & App,app_crash,App / website crash,1,negative,Billing & Payments|Website & App,Website & App,app_crash
+f01e3165c7512ff4,Cell_Phones_and_Accessories,5,4.749,5,False,positive,0.5399,Product,Product,,,5,positive,Product,Product,
+5dce5d945b2d43f6,Appliances,5,4.809,5,False,positive,0.0,Product,Product,,,5,positive,Product,Product,
+2964daa513bda6ef,Gift_Cards,5,4.917,5,False,positive,0.4199,Billing & Payments|Product,Billing & Payments,,,5,positive,Billing & Payments,Billing & Payments,
+b84dbe1915006372,Electronics,5,4.131,5,False,mixed,0.5267,Product,Product,,,5,positive,Product,Product,
+a517f8befb62d6ca,Subscription_Boxes,3,3.235,3,False,mixed,0.3291,Product,Product,,,3,mixed,Product,Product,
+384873318da82669,Subscription_Boxes,5,4.89,5,False,positive,0.8316,Product,Product,,,5,positive,Product|Billing & Payments,Product,
+0f27a224c9f344fd,Appliances,5,3.968,5,False,positive,0.8789,Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Billing & Payments,
+641681e6b301565e,Software,5,4.744,5,False,positive,0.69,Website & App,Website & App,,,5,positive,Product,Product,
+b765300956bd00fa,Electronics,5,4.766,4,False,positive,0.9586,Product,Product,,,4,positive,Product|Billing & Payments,Product,
+cdf6079d6d39b0f8,Software,4,3.082,5,False,negative,-0.0956,Product,Product,,,5,positive,Product,Product,
+f5046c774d87fce4,Appliances,3,2.944,1,True,mixed,0.1154,Product|Returns & Refunds,Product,defective_product,Defective product,1,negative,Product|Returns & Refunds,Product,defective_product
+6088869ff5d5cf8d,Electronics,5,4.592,5,False,positive,0.9022,Product,Product,,,5,positive,Product|Billing & Payments,Product,
+61a0e2024996f99f,Cell_Phones_and_Accessories,5,4.206,5,False,positive,0.7269,Delivery|Product,Delivery,,,5,positive,Product|Delivery|Billing & Payments,Billing & Payments,
+bd56ad409f2cf778,Subscription_Boxes,5,4.939,5,False,positive,0.8585,Product,Product,,,5,positive,Product|Billing & Payments,Billing & Payments,
+5cc72ec85f5f0bf5,Electronics,5,3.907,5,False,positive,0.3612,Billing & Payments|Delivery,Billing & Payments,,,5,positive,Product|Delivery|Billing & Payments,Product,
+108767f98cca726c,Subscription_Boxes,3,3.304,5,True,mixed,0.2263,Billing & Payments,Billing & Payments,,,5,mixed,Product|Billing & Payments,Billing & Payments,
+39fadeab3e98c24b,Clothing_Shoes_and_Jewelry,5,3.445,5,False,positive,0.6696,Product,Product,,,5,positive,Product,Product,
+9505af68e6dc643e,Cell_Phones_and_Accessories,5,4.926,5,False,positive,0.7841,Product,Product,,,5,positive,Product,Product,
+868c27af89015e2a,Software,4,4.049,5,False,positive,0.4404,Website & App,Website & App,,,5,positive,Product|Website & App,Product,
+af7252d400349bbd,Electronics,4,2.926,3,False,negative,-0.6251,Product|Website & App,Product,poor_quality,Poor quality,3,mixed,Product|Billing & Payments,Product,poor_quality
+523bdec8387829e0,Cell_Phones_and_Accessories,4,4.23,5,False,positive,0.9422,Product,Product,,,5,positive,Product,Product,
+89755a7a08be7ae2,Appliances,4,3.496,4,False,mixed,0.8968,Product|Delivery,Product,,,4,mixed,Product|Delivery,Product,poor_quality
+079db3e273884a2f,Gift_Cards,5,4.392,5,False,positive,0.0,Product,Product,,,5,positive,Billing & Payments,Billing & Payments,
+b29c60e86a26e623,Clothing_Shoes_and_Jewelry,2,2.829,5,True,mixed,0.3716,Product,Product,,,5,positive,Product,Product,
+4ef25229f983867f,Appliances,5,4.615,5,False,positive,0.9432,Product,Product,,,5,positive,Product,Product,
+2cee1571d39acfdf,Clothing_Shoes_and_Jewelry,5,4.897,5,False,positive,0.9734,Product|Billing & Payments,Product,,,5,positive,Product|Billing & Payments,Product,
+6ba3eca324256b7c,Electronics,5,4.876,5,False,positive,0.8126,Product|Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+81be501287800904,Home_and_Kitchen,5,4.216,5,False,positive,0.9525,Billing & Payments|Product,Product,,,5,positive,Product|Billing & Payments,Product,
+7d76f6263819a148,Appliances,4,4.029,5,False,positive,0.7935,Product,Product,,,5,mixed,Product,Product,
+42ccc27a347f8946,Subscription_Boxes,3,2.042,4,False,negative,-0.2411,Billing & Payments,Billing & Payments,,,4,negative,Product|Billing & Payments,Product,
+a194e689714eef05,Electronics,5,4.638,5,False,positive,0.9693,Product,Product,,,5,positive,Product,Product,
+c7e3decb40bb0e06,Software,3,3.417,4,False,mixed,0.3525,Product|Website & App,Product,,,4,mixed,Product,Product,
+4d3830cb3b0cc730,Appliances,5,4.478,5,False,positive,0.0,Product,Product,,,5,positive,Product,Product,
+ad3193509f05f162,Cell_Phones_and_Accessories,5,4.914,5,False,positive,0.7778,Product,Product,,,5,positive,Product,Product,
+3c29e2f058850e6e,Home_and_Kitchen,5,4.645,5,False,positive,0.8481,Product|Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Billing & Payments,
+18549787efa8d7e6,Cell_Phones_and_Accessories,5,4.938,5,False,positive,0.9081,Billing & Payments|Product,Billing & Payments,,,5,positive,Product|Billing & Payments,Billing & Payments,
+9e373431190a705a,Software,3,2.797,3,False,mixed,0.2263,Product,Product,,,3,mixed,Product,Product,
+29784e6ff4834d91,Electronics,4,4.436,5,False,positive,0.7906,Billing & Payments|Product,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+ca22b322ff0f8f64,Cell_Phones_and_Accessories,5,4.839,5,False,positive,0.9611,Product,Product,,,5,positive,Product,Product,
+13571cbd1ca870f2,Subscription_Boxes,3,3.076,3,False,mixed,0.5137,Product|Billing & Payments,Billing & Payments,,,3,mixed,Product|Billing & Payments,Product,
+2b0ff2881911a8cf,Home_and_Kitchen,4,3.808,5,False,mixed,0.8569,Product|Billing & Payments,Billing & Payments,,,5,mixed,Product|Billing & Payments,Product,not_as_described
+28e2c0c64882fea1,Gift_Cards,5,4.923,5,False,positive,0.7906,Product,Product,,,5,positive,Product,Product,
+ba5f77eb59096239,Appliances,5,4.776,5,False,positive,0.5719,Product,Product,,,5,positive,Product,Product,
+5b33f469344d7659,Software,1,1.708,1,False,mixed,-0.1027,Website & App|Product,Website & App,app_crash,App / website crash,1,negative,Website & App,Website & App,app_crash
+54e330b9f0569a23,Home_and_Kitchen,5,3.93,5,False,mixed,0.0754,Product,Product,,,5,mixed,Product,Product,
+5537404e62f28a4e,Electronics,3,2.451,2,False,negative,-0.4588,Product|Returns & Refunds,Product,not_as_described,Not as described,2,negative,Product|Returns & Refunds,Product,not_as_described
+6bad92764fc282e4,Appliances,5,4.04,5,False,mixed,0.0,Product,Product,,,5,positive,Product,Product,
+242bdf51ce06cc5f,Appliances,1,2.938,5,True,mixed,0.9109,Delivery|Returns & Refunds|Product,Delivery,damaged_package,Damaged package,5,mixed,Product|Delivery|Returns & Refunds,Delivery,damaged_package
+d4c99175a3a330ca,Appliances,4,3.826,4,False,mixed,0.7215,Delivery|Billing & Payments|Product,Product,poor_quality,Poor quality,4,mixed,Product|Delivery|Billing & Payments,Product,poor_quality
+77dd5d49e2fdbea1,Appliances,1,1.986,2,False,negative,0.0,Product,Product,,,2,negative,Product,Product,poor_quality
+ec0668191cec4eb1,Home_and_Kitchen,5,4.753,5,False,positive,0.0,Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+4ba391152b1d1fa5,Home_and_Kitchen,2,2.22,1,False,negative,0.0,Returns & Refunds|Product,Returns & Refunds,,,1,negative,Product|Returns & Refunds,Product,poor_quality
+eee17a9bcc1c5fe4,Home_and_Kitchen,5,4.569,4,False,mixed,0.8047,Product|Delivery,Delivery,damaged_package,Damaged package,4,mixed,Product|Delivery,Delivery,damaged_package
+8e33ae6c5718fed2,Software,3,3.284,5,True,mixed,0.836,Product|Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Billing & Payments,
+07d8e39b13bc9755,Clothing_Shoes_and_Jewelry,5,4.781,5,False,positive,0.8555,Product,Product,,,5,positive,Product,Product,
+efbc01371c819369,Subscription_Boxes,5,4.966,5,False,positive,0.9772,Billing & Payments|Product,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+a834e01e460ca02a,Software,2,2.216,3,False,negative,-0.4964,Website & App,Website & App,,,3,negative,Product,Product,
+870128ded34b0d96,Gift_Cards,5,4.96,5,False,positive,0.4404,Product,Product,,,5,positive,Product,Product,
+397ec17442de689b,Clothing_Shoes_and_Jewelry,5,4.84,5,False,positive,0.7717,Product,Product,,,5,positive,Product,Product,
+4bcdf6cf8b01f8f5,Subscription_Boxes,2,1.918,2,False,negative,-0.6316,Billing & Payments|Product,Product,,,2,negative,Product|Billing & Payments,Product,not_as_described|poor_quality
+a470a0964a49b01b,Electronics,5,4.932,5,False,positive,0.9042,Product|Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+c017a97326fee3cd,Software,2,2.42,1,False,mixed,0.2382,Website & App|Product,Product,poor_quality,Poor quality,1,negative,Product,Product,poor_quality
+fd70ea534ffd2175,Software,3,3.303,5,True,positive,0.0,Product|Billing & Payments,Product,,,5,positive,Product|Billing & Payments,Billing & Payments,
+1222332d58b3ed77,Cell_Phones_and_Accessories,3,2.922,4,False,mixed,0.0,Product,Product,,,4,positive,Product,Product,
+1ecd7ffa0d75f8f4,Clothing_Shoes_and_Jewelry,5,4.962,5,False,positive,0.7955,Product,Product,,,5,positive,Product,Product,
+a8e556373af4acf3,Cell_Phones_and_Accessories,1,1.361,1,False,negative,-0.4939,Product,Product,poor_quality,Poor quality,1,negative,Product,Product,poor_quality
+2f555d3e016a3db2,Electronics,5,4.94,5,False,positive,0.8061,Delivery|Product,Delivery,,,5,positive,Product|Delivery,Delivery,
+009db8f03c84b0cb,Software,2,2.762,5,True,negative,-0.5859,Product|Website & App,Product,defective_product,Defective product,5,positive,Product,Product,
+90cc227a9624d3d3,Subscription_Boxes,4,3.933,3,False,positive,0.2382,Delivery,Delivery,,,3,mixed,Product|Billing & Payments,Product,
+21e3f10baa663140,Electronics,1,1.191,2,False,negative,-0.34,Returns & Refunds|Product,Product,,,2,negative,Product|Returns & Refunds,Product,defective_product
+ddbd660768818e47,Appliances,5,4.682,3,True,positive,0.8885,Product|Billing & Payments,Product,,,3,mixed,Product|Billing & Payments,Billing & Payments,
+f2c22a2168abeabc,Gift_Cards,5,4.739,5,False,positive,0.7351,Delivery,Delivery,,,5,positive,Product|Delivery,Delivery,
+0727ecec0de8f1a8,Appliances,5,4.83,5,False,positive,0.7901,Delivery|Product,Product,,,5,positive,Product|Delivery,Product,
+2c3431fac8df6943,Electronics,5,4.651,5,False,positive,0.8687,Product|Billing & Payments,Billing & Payments,,,5,positive,Product|Billing & Payments,Product,
+b53a9fa72b455bc3,Home_and_Kitchen,3,3.555,5,True,positive,0.3291,Product,Product,,,5,positive,Product,Product,
+de8e18f23bfa177e,Clothing_Shoes_and_Jewelry,5,3.958,3,True,mixed,0.915,Product|Delivery|Billing & Payments,Product,not_as_described|late_delivery,Not as described; Late delivery,3,mixed,Product|Delivery,Delivery,late_delivery
+21529e7556d4f3e2,Subscription_Boxes,1,1.857,2,False,negative,-0.3818,Delivery|Product,Delivery,not_as_described|damaged_package,Not as described; Damaged package,2,negative,Product|Delivery,Delivery,damaged_package|not_as_described
+b2be6989213f7b51,Electronics,1,1.809,1,False,mixed,-0.0258,Product|Returns & Refunds|Customer Service,Product,defective_product,Defective product,1,negative,Product|Customer Service|Returns & Refunds,Product,defective_product|unresolved_issue
+aac8b685da11b762,Subscription_Boxes,2,2.414,2,False,mixed,0.6273,Product|Delivery,Delivery,,,2,negative,Product|Delivery,Product,late_delivery
+4c811d24e2ba7d59,Subscription_Boxes,1,1.14,1,False,negative,-0.8951,Product|Customer Service,Product,unresolved_issue|not_as_described,Unresolved issue; Not as described,1,negative,Product|Customer Service|Billing & Payments,Customer Service,unresolved_issue
+a5c6796bfe997b89,Subscription_Boxes,1,2.016,1,False,mixed,0.4199,Returns & Refunds|Product,Returns & Refunds,,,1,negative,Product|Returns & Refunds,Product,
+94f852bba3216459,Subscription_Boxes,5,3.882,3,True,positive,0.0,Delivery|Product,Delivery,,,3,negative,Delivery,Delivery,damaged_package
+6b4490c1e3cb4952,Gift_Cards,5,3.847,1,True,positive,0.3612,Returns & Refunds|Product,Returns & Refunds,,,1,negative,Product|Returns & Refunds,Product,defective_product
+bd907744e61c7002,Appliances,2,1.994,1,False,negative,-0.51,Product|Customer Service,Product,poor_quality|unresolved_issue,Poor quality; Unresolved issue,1,negative,Product|Delivery,Product,poor_quality|defective_product
+d01a839186bec823,Subscription_Boxes,1,1.167,1,False,negative,-0.5859,Product|Delivery,Product,not_as_described,Not as described,1,negative,Product|Delivery|Billing & Payments,Product,not_as_described|late_delivery
+56e26be9d4298386,Gift_Cards,1,1.946,3,True,negative,0.0,Delivery|Product,Delivery,,,3,negative,Delivery,Delivery,late_delivery
+eb6d4498ea144fcd,Electronics,3,2.42,2,False,mixed,-0.0516,Website & App,Website & App,,,2,negative,Product|Customer Service|Returns & Refunds,Product,defective_product|slow_response
+849e275dc87e9dfc,Home_and_Kitchen,1,2.534,1,False,mixed,-0.4576,Returns & Refunds|Product,Returns & Refunds,,,1,negative,Product|Returns & Refunds,Product,defective_product
+c0c043fa7e55f92b,Clothing_Shoes_and_Jewelry,3,2.761,2,False,mixed,0.2382,Billing & Payments|Returns & Refunds,Billing & Payments,,,2,mixed,Product|Billing & Payments|Returns & Refunds,Product,
+b5f9560199cc9344,Subscription_Boxes,1,1.534,1,False,negative,-0.1531,Product|Customer Service,Product,poor_quality,Poor quality,1,negative,Product|Customer Service|Billing & Payments|Returns & Refunds,Billing & Payments,unresolved_issue|poor_quality
+e199970a2cc30b58,Electronics,1,2.233,3,True,negative,0.0,Returns & Refunds|Product,Returns & Refunds,,,3,negative,Product|Returns & Refunds,Product,poor_quality
+8ab3ab4706a2e3b3,Home_and_Kitchen,1,1.505,1,False,mixed,0.0516,Returns & Refunds|Product,Returns & Refunds,,,1,mixed,Product|Returns & Refunds,Product,
+eeb5ef3370e5fd6a,Electronics,1,1.413,1,False,negative,-0.4588,Returns & Refunds|Product,Product,defective_product,Defective product,1,negative,Product|Returns & Refunds,Product,
+6d54fbbfde6914b2,Subscription_Boxes,1,1.025,2,False,negative,-0.5423,Delivery|Customer Service,Customer Service,,,2,negative,Product|Customer Service,Product,
+102e62e6b4afc2c1,Gift_Cards,1,2.298,1,False,mixed,-0.3987,Product,Product,defective_product,Defective product,1,negative,Product|Customer Service,Product,defective_product|slow_response
+e37b9882e1aa688f,Cell_Phones_and_Accessories,1,1.608,1,False,negative,0.0,Product|Returns & Refunds,Product,,,1,negative,Product|Returns & Refunds,Product,poor_quality
+d8986b0439b14024,Software,1,1.651,1,False,negative,0.0,Website & App|Customer Service|Product,Website & App,,,1,negative,Product|Customer Service|Returns & Refunds,Returns & Refunds,difficult_return
+93dc75d00241a075,Gift_Cards,4,3.72,1,True,mixed,0.296,Delivery|Product,Delivery,,,1,mixed,Product|Delivery,Delivery,late_delivery
+27037de3d6c65144,Subscription_Boxes,1,1.218,2,False,mixed,0.0951,Delivery|Product|Billing & Payments,Billing & Payments,,,2,negative,Product|Delivery|Billing & Payments,Product,poor_quality
+1865de5926116d82,Gift_Cards,1,1.091,1,False,negative,-0.75,Product|Customer Service,Customer Service,,,1,negative,Product|Customer Service,Product,defective_product|unresolved_issue
+a7d7a92805015491,Appliances,4,4.221,3,False,positive,0.1511,Product,Product,,,3,mixed,Product|Delivery|Customer Service,Delivery,damaged_package
+2522fe9d75fd78cc,Appliances,1,1.023,1,False,negative,-0.9432,Product|Customer Service,Product,defective_product|poor_quality|slow_response,Defective product; Poor quality; Slow response,1,negative,Product|Customer Service,Product,defective_product|slow_response
+f8f8ff6b00a80bad,Subscription_Boxes,1,1.109,1,False,negative,-0.9156,Product|Customer Service|Delivery|Returns & Refunds,Product,poor_quality|difficult_return,Poor quality; Difficult return process,1,negative,Product|Delivery|Customer Service|Billing & Payments,Product,poor_quality|damaged_package
+c27874237ac1394c,Cell_Phones_and_Accessories,3,2.971,2,False,mixed,0.0,Product|Returns & Refunds,Product,,,2,negative,Product|Returns & Refunds,Product,poor_quality
+6d6ba00b24b3a1b2,Gift_Cards,1,1.642,1,False,negative,0.0,Customer Service|Product,Customer Service,,,1,negative,Product|Customer Service,Product,defective_product
+72e092d9665ae427,Clothing_Shoes_and_Jewelry,2,1.838,1,False,negative,-0.7783,Product|Delivery,Product,poor_quality,Poor quality,1,negative,Product,Product,not_as_described|poor_quality
+e3b69df19e3d3a04,Clothing_Shoes_and_Jewelry,2,2.169,1,False,mixed,-0.4678,Returns & Refunds|Product,Product,,,1,mixed,Product|Returns & Refunds,Product,
+88e3cbb7707df0fd,Home_and_Kitchen,1,1.571,1,False,mixed,-0.7227,Product|Returns & Refunds,Product,not_as_described,Not as described,1,negative,Product|Returns & Refunds|Website & App,Product,not_as_described
+a84c0dcf6741b00b,Subscription_Boxes,1,1.443,2,False,negative,-0.6373,Billing & Payments|Customer Service,Billing & Payments,,,2,negative,Product|Customer Service|Billing & Payments,Customer Service,unresolved_issue
+8440ea48a34be15a,Subscription_Boxes,2,1.987,1,False,mixed,0.1901,Product|Delivery,Product,,,1,negative,Product,Product,not_as_described
+e56e4a8d53390cbb,Subscription_Boxes,2,2.268,1,False,mixed,-0.6956,Billing & Payments|Delivery,Billing & Payments,,,1,mixed,Product|Billing & Payments,Billing & Payments,
+4c0c5987465cc555,Cell_Phones_and_Accessories,3,2.245,2,False,mixed,-0.6259,Product,Product,,,2,negative,Product|Customer Service,Product,poor_quality
+098e12f66742bf49,Subscription_Boxes,1,1.032,1,False,negative,-0.6588,Customer Service,Customer Service,,,1,negative,Customer Service,Customer Service,
+52dc9353dc951db0,Gift_Cards,1,1.555,1,False,negative,-0.296,Product|Customer Service|Billing & Payments,Customer Service,,,1,negative,Customer Service|Billing & Payments,Billing & Payments,payment_failure|unresolved_issue
+04c91a976e770347,Software,4,3.833,3,False,positive,0.6249,Delivery|Product|Billing & Payments,Delivery,,,3,mixed,Product,Product,

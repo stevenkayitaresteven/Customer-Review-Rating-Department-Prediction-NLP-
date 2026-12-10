@@ -1,0 +1,58 @@
+@page { size: A4; margin: 16mm 17mm 18mm 17mm; }
+:root {
+  --navy: #1f3a5f; --teal: #2a9d8f; --orange: #e9a23b; --zebra: #eef3f8; --line: #c9d3dd;
+  --text: #222222; --muted: #5c6670;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.42; color: var(--text); }
+h1 { color: var(--navy); font-size: 21pt; margin: 0 0 2pt; }
+.subtitle { color: var(--muted); font-size: 11pt; margin: 0 0 10pt; }
+h2 { color: var(--navy); font-size: 14pt; margin: 14pt 0 6pt; break-after: avoid; }
+h3 { color: var(--teal); font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin: 0 0 3pt; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.8pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th { background: var(--navy); color: #fff; text-align: left; font-weight: bold; padding: 4pt 6pt; border: 1px solid var(--navy); }
+td { padding: 3.5pt 6pt; border: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.meta td:first-child { width: 28%; }
+table.meta tbody tr:nth-child(even) td { background: transparent; }
+.best { font-weight: bold; }
+.note { color: var(--muted); font-size: 8.6pt; }
+code { font-family: "Liberation Mono", monospace; font-size: 8.4pt; background: #f2f4f7; padding: 0 2pt; border-radius: 2pt; }
+pre { font-family: "Liberation Mono", monospace; font-size: 8pt; background: #f4f6f9; border: 1px solid var(--line); padding: 6pt 8pt; white-space: pre-wrap; margin: 4pt 0 8pt; break-inside: avoid; }
+figure { margin: 6pt 0 8pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { color: var(--muted); font-size: 8.4pt; margin-top: 2pt; }
+.fig-row { display: flex; gap: 10pt; align-items: flex-start; break-inside: avoid; }
+.fig-row figure { flex: 1; margin: 4pt 0; }
+.callout { border-left: 3pt solid var(--teal); background: var(--zebra); padding: 5pt 8pt; margin: 4pt 0 8pt; break-inside: avoid; }
+.callout.warn { border-left-color: var(--orange); }
+.page-break { break-before: page; }
+.keep { break-inside: avoid; }
+
+/* Progress at a glance */
+.stages { display: flex; align-items: center; gap: 0; margin: 8pt 0 2pt; }
+.stage { flex: 1; text-align: center; }
+.stage .box { background: var(--teal); color: #fff; font-weight: bold; border-radius: 6pt; padding: 9pt 4pt; font-size: 9pt; line-height: 1.25; min-height: 38pt; display: flex; align-items: center; justify-content: center; }
+.stage .lbl { color: var(--muted); font-size: 8.2pt; margin-top: 3pt; }
+.arrow { width: 14pt; text-align: center; color: var(--muted); font-size: 11pt; padding-bottom: 14pt; }
+.progress { height: 7pt; background: #dde5ec; margin: 2pt 0 0; }
+.progress > span { display: block; height: 100%; width: 100%; background: var(--teal); }
+.progress-label { text-align: center; color: var(--muted); font-size: 8.2pt; margin-bottom: 8pt; }
+
+/* architecture */
+.arch { display: flex; align-items: stretch; gap: 0; margin: 6pt 0 8pt; break-inside: avoid; }
+.arch .node { flex: 1; border: 1.2pt solid var(--navy); border-radius: 5pt; padding: 6pt; font-size: 8.4pt; line-height: 1.3; }
+.arch .node b { color: var(--navy); display: block; margin-bottom: 2pt; font-size: 9pt; }
+.arch .node.db { border-color: var(--teal); }
+.arch .node.db b { color: var(--teal); }
+.arch .link { width: 48pt; padding: 0 2pt; overflow-wrap: anywhere; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--muted); font-size: 6.8pt; text-align: center; }
+.arch .link span { font-size: 12pt; line-height: 1; }
+
+/* screen output */
+.kv td:first-child { width: 26%; font-weight: bold; }

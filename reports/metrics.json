@@ -1,0 +1,3098 @@
+{
+  "data": {
+    "categories": [
+      "Appliances",
+      "Cell_Phones_and_Accessories",
+      "Clothing_Shoes_and_Jewelry",
+      "Electronics",
+      "Gift_Cards",
+      "Home_and_Kitchen",
+      "Software",
+      "Subscription_Boxes"
+    ],
+    "per_category": {
+      "Home_and_Kitchen": 4983,
+      "Clothing_Shoes_and_Jewelry": 4980,
+      "Electronics": 4975,
+      "Cell_Phones_and_Accessories": 4972,
+      "Appliances": 4970,
+      "Software": 4964,
+      "Gift_Cards": 4959,
+      "Subscription_Boxes": 4954
+    },
+    "cleaning": {
+      "raw": 436216,
+      "empty": 84,
+      "invalid_rating": 0,
+      "duplicates": 41231,
+      "clean": 394901,
+      "sampled": 40000
+    },
+    "cleaning_per_category": {
+      "Electronics": {
+        "raw": 60000,
+        "empty": 12,
+        "invalid_rating": 0,
+        "duplicates": 3810,
+        "clean": 56178,
+        "sampled": 5000
+      },
+      "Home_and_Kitchen": {
+        "raw": 60000,
+        "empty": 18,
+        "invalid_rating": 0,
+        "duplicates": 2757,
+        "clean": 57225,
+        "sampled": 5000
+      },
+      "Clothing_Shoes_and_Jewelry": {
+        "raw": 60000,
+        "empty": 6,
+        "invalid_rating": 0,
+        "duplicates": 3838,
+        "clean": 56156,
+        "sampled": 5000
+      },
+      "Cell_Phones_and_Accessories": {
+        "raw": 60000,
+        "empty": 20,
+        "invalid_rating": 0,
+        "duplicates": 3538,
+        "clean": 56442,
+        "sampled": 5000
+      },
+      "Appliances": {
+        "raw": 60000,
+        "empty": 11,
+        "invalid_rating": 0,
+        "duplicates": 5137,
+        "clean": 54852,
+        "sampled": 5000
+      },
+      "Software": {
+        "raw": 60000,
+        "empty": 1,
+        "invalid_rating": 0,
+        "duplicates": 9627,
+        "clean": 50372,
+        "sampled": 5000
+      },
+      "Subscription_Boxes": {
+        "raw": 16216,
+        "empty": 11,
+        "invalid_rating": 0,
+        "duplicates": 394,
+        "clean": 15811,
+        "sampled": 5000
+      },
+      "Gift_Cards": {
+        "raw": 60000,
+        "empty": 5,
+        "invalid_rating": 0,
+        "duplicates": 12130,
+        "clean": 47865,
+        "sampled": 5000
+      }
+    },
+    "n_pool": 39757,
+    "n_gold": 160,
+    "split": {
+      "train": 27829,
+      "validation": 3976,
+      "test": 7952
+    },
+    "stars": {
+      "1": 0.0933,
+      "2": 0.0479,
+      "3": 0.0773,
+      "4": 0.1294,
+      "5": 0.652
+    },
+    "words": {
+      "median": 25.0,
+      "mean": 48.5,
+      "p90": 110.0
+    },
+    "derived_feedback": {
+      "positive": 0.7199,
+      "mixed": 0.1665,
+      "negative": 0.1136
+    },
+    "derived_departments": {
+      "Product": 37175,
+      "Billing & Payments": 5243,
+      "Delivery": 2225,
+      "Website & App": 1889,
+      "Returns & Refunds": 1194,
+      "Customer Service": 530
+    },
+    "derived_primary": {
+      "Product": 36801,
+      "Billing & Payments": 1090,
+      "Delivery": 752,
+      "Website & App": 705,
+      "Returns & Refunds": 230,
+      "Customer Service": 179
+    },
+    "derived_issues": {
+      "defective_product": 1287,
+      "poor_quality": 979,
+      "not_as_described": 326,
+      "app_crash": 130,
+      "damaged_package": 124,
+      "unresolved_issue": 85,
+      "lost_package": 49,
+      "late_delivery": 43,
+      "slow_response": 39,
+      "wrong_item": 37,
+      "difficult_return": 24,
+      "rude_staff": 19,
+      "payment_failure": 18,
+      "overcharged": 12,
+      "hidden_fees": 9,
+      "refund_denied": 9,
+      "login_problem": 7,
+      "refund_delay": 3,
+      "checkout_problem": 3
+    },
+    "gold_feedback": {
+      "positive": 76,
+      "negative": 54,
+      "mixed": 30
+    },
+    "gold_primary": {
+      "Product": 120,
+      "Billing & Payments": 19,
+      "Delivery": 10,
+      "Website & App": 7,
+      "Customer Service": 3,
+      "Returns & Refunds": 1
+    },
+    "gold_departments": {
+      "Product": 147,
+      "Billing & Payments": 54,
+      "Delivery": 23,
+      "Returns & Refunds": 20,
+      "Customer Service": 16,
+      "Website & App": 9
+    },
+    "gold_issues": {
+      "poor_quality": 24,
+      "defective_product": 14,
+      "not_as_described": 8,
+      "damaged_package": 6,
+      "unresolved_issue": 6,
+      "late_delivery": 5,
+      "app_crash": 3,
+      "slow_response": 3,
+      "login_problem": 1,
+      "hidden_fees": 1,
+      "difficult_return": 1,
+      "payment_failure": 1
+    },
+    "gold_pools": {
+      "random": 60,
+      "service": 60,
+      "complaint": 40
+    }
+  },
+  "weak_labels": {
+    "feedback_type": {
+      "n": 160,
+      "accuracy": 0.84375,
+      "macro_f1": 0.803628106972056,
+      "report": {
+        "positive": {
+          "precision": 0.8888888888888888,
+          "recall": 0.9473684210526315,
+          "f1-score": 0.9171974522292994,
+          "support": 76.0
+        },
+        "negative": {
+          "precision": 0.9555555555555556,
+          "recall": 0.7962962962962963,
+          "f1-score": 0.8686868686868687,
+          "support": 54.0
+        },
+        "mixed": {
+          "precision": 0.5882352941176471,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.625,
+          "support": 30.0
+        },
+        "accuracy": 0.84375,
+        "macro avg": {
+          "precision": 0.8108932461873639,
+          "recall": 0.8034437946718648,
+          "f1-score": 0.803628106972056,
+          "support": 160.0
+        },
+        "weighted avg": {
+          "precision": 0.8550163398692812,
+          "recall": 0.84375,
+          "f1-score": 0.8460381079907353,
+          "support": 160.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          72,
+          0,
+          4
+        ],
+        [
+          1,
+          43,
+          10
+        ],
+        [
+          8,
+          2,
+          20
+        ]
+      ],
+      "labels": [
+        "positive",
+        "negative",
+        "mixed"
+      ]
+    },
+    "primary_department": {
+      "n": 160,
+      "accuracy": 0.7125,
+      "macro_f1": 0.4344005201148058,
+      "report": {
+        "Product": {
+          "precision": 0.8,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8163265306122449,
+          "support": 120.0
+        },
+        "Delivery": {
+          "precision": 0.4166666666666667,
+          "recall": 0.5,
+          "f1-score": 0.45454545454545453,
+          "support": 10.0
+        },
+        "Customer Service": {
+          "precision": 0.5,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5714285714285714,
+          "support": 3.0
+        },
+        "Billing & Payments": {
+          "precision": 0.42857142857142855,
+          "recall": 0.15789473684210525,
+          "f1-score": 0.23076923076923078,
+          "support": 19.0
+        },
+        "Returns & Refunds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Website & App": {
+          "precision": 0.5,
+          "recall": 0.5714285714285714,
+          "f1-score": 0.5333333333333333,
+          "support": 7.0
+        },
+        "accuracy": 0.7125,
+        "macro avg": {
+          "precision": 0.44087301587301586,
+          "recall": 0.45488721804511273,
+          "f1-score": 0.4344005201148058,
+          "support": 160.0
+        },
+        "weighted avg": {
+          "precision": 0.7081845238095238,
+          "recall": 0.7125,
+          "f1-score": 0.7021054540697398,
+          "support": 160.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          100,
+          6,
+          2,
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          1,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "labels": [
+        "Product",
+        "Delivery",
+        "Customer Service",
+        "Billing & Payments",
+        "Returns & Refunds",
+        "Website & App"
+      ]
+    },
+    "departments": {
+      "n": 160,
+      "micro_precision": 0.8653846153846154,
+      "micro_recall": 0.8364312267657993,
+      "micro_f1": 0.8506616257088847,
+      "macro_precision": 0.8023550817087969,
+      "macro_recall": 0.8727422853199251,
+      "macro_f1": 0.8188438992816249,
+      "samples_f1": 0.8422321428571429,
+      "subset_accuracy": 0.6125,
+      "hamming_loss": 0.08229166666666667,
+      "per_class": {
+        "Product": {
+          "precision": 0.9384615384615385,
+          "recall": 0.8299319727891157,
+          "f1": 0.8808664259927798,
+          "support": 147
+        },
+        "Delivery": {
+          "precision": 0.6875,
+          "recall": 0.9565217391304348,
+          "f1": 0.8,
+          "support": 23
+        },
+        "Customer Service": {
+          "precision": 0.9411764705882353,
+          "recall": 1.0,
+          "f1": 0.9696969696969697,
+          "support": 16
+        },
+        "Billing & Payments": {
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1": 0.8125,
+          "support": 54
+        },
+        "Returns & Refunds": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.95,
+          "support": 20
+        },
+        "Website & App": {
+          "precision": 0.3684210526315789,
+          "recall": 0.7777777777777778,
+          "f1": 0.5,
+          "support": 9
+        }
+      }
+    },
+    "issues": {
+      "n": 160,
+      "micro_precision": 0.8,
+      "micro_recall": 0.3835616438356164,
+      "micro_f1": 0.5185185185185185,
+      "macro_precision": 0.3573706994759626,
+      "macro_recall": 0.18283208020050126,
+      "macro_f1": 0.22994987468671677,
+      "samples_f1": 0.13520833333333332,
+      "subset_accuracy": 0.71875,
+      "hamming_loss": 0.017105263157894738,
+      "per_class": {
+        "poor_quality": {
+          "precision": 0.9090909090909091,
+          "recall": 0.4166666666666667,
+          "f1": 0.5714285714285714,
+          "support": 24
+        },
+        "defective_product": {
+          "precision": 0.7142857142857143,
+          "recall": 0.35714285714285715,
+          "f1": 0.47619047619047616,
+          "support": 14
+        },
+        "not_as_described": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285714,
+          "support": 8
+        },
+        "late_delivery": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "support": 5
+        },
+        "damaged_package": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 6
+        },
+        "lost_package": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "wrong_item": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "slow_response": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "rude_staff": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "unresolved_issue": {
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "support": 6
+        },
+        "overcharged": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "hidden_fees": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "payment_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "refund_delay": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "difficult_return": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "refund_denied": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "app_crash": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "checkout_problem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "login_problem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        }
+      }
+    },
+    "stars_only_feedback": {
+      "n": 160,
+      "accuracy": 0.84375,
+      "macro_f1": 0.771097829342292,
+      "report": {
+        "positive": {
+          "precision": 0.8260869565217391,
+          "recall": 1.0,
+          "f1-score": 0.9047619047619048,
+          "support": 76.0
+        },
+        "negative": {
+          "precision": 0.9038461538461539,
+          "recall": 0.8703703703703703,
+          "f1-score": 0.8867924528301887,
+          "support": 54.0
+        },
+        "mixed": {
+          "precision": 0.75,
+          "recall": 0.4,
+          "f1-score": 0.5217391304347826,
+          "support": 30.0
+        },
+        "accuracy": 0.84375,
+        "macro avg": {
+          "precision": 0.826644370122631,
+          "recall": 0.7567901234567901,
+          "f1-score": 0.771097829342292,
+          "support": 160.0
+        },
+        "weighted avg": {
+          "precision": 0.838064381270903,
+          "recall": 0.84375,
+          "f1-score": 0.8268804445486152,
+          "support": 160.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          76,
+          0,
+          0
+        ],
+        [
+          3,
+          47,
+          4
+        ],
+        [
+          13,
+          5,
+          12
+        ]
+      ],
+      "labels": [
+        "positive",
+        "negative",
+        "mixed"
+      ]
+    },
+    "v0": {
+      "feedback_accuracy": 0.819,
+      "feedback_macro_f1": 0.773,
+      "primary_accuracy": 0.65,
+      "departments_micro_f1": 0.786,
+      "issues_micro_f1": 0.326,
+      "issues_micro_precision": 0.789,
+      "issues_micro_recall": 0.205
+    }
+  },
+  "baselines": [
+    {
+      "model": "Majority class",
+      "rating accuracy": 0.6519114688128773,
+      "rating macro-F1": 0.15785627283800244,
+      "rating MAE": 0.8013078470824949,
+      "feedback accuracy": 0.7203219315895373,
+      "feedback macro-F1": 0.27914230019493175,
+      "seconds": 0.0
+    },
+    {
+      "model": "Sentiment lexicon features only",
+      "rating accuracy": 0.6848591549295775,
+      "rating macro-F1": 0.2999447035853339,
+      "rating MAE": 0.6398390342052314,
+      "feedback accuracy": 0.8103621730382293,
+      "feedback macro-F1": 0.6376380846422967,
+      "seconds": 0.7
+    },
+    {
+      "model": "Word TF-IDF",
+      "rating accuracy": 0.7185613682092555,
+      "rating macro-F1": 0.3914787309906649,
+      "rating MAE": 0.5165995975855131,
+      "feedback accuracy": 0.8317404426559356,
+      "feedback macro-F1": 0.6887781933763484,
+      "seconds": 10.1
+    },
+    {
+      "model": "Word + char TF-IDF",
+      "rating accuracy": 0.738682092555332,
+      "rating macro-F1": 0.44862577139301185,
+      "rating MAE": 0.44517102615694165,
+      "feedback accuracy": 0.8332494969818913,
+      "feedback macro-F1": 0.6998391177310529,
+      "seconds": 27.5
+    },
+    {
+      "model": "Word + char TF-IDF + sentiment (shared representation)",
+      "rating accuracy": 0.7361670020120724,
+      "rating macro-F1": 0.45314786279240227,
+      "rating MAE": 0.4341046277665996,
+      "feedback accuracy": 0.8556338028169014,
+      "feedback macro-F1": 0.7371719843805176,
+      "seconds": 31.1
+    }
+  ],
+  "tuning": {
+    "n_rows": 12000,
+    "folds": 3,
+    "rating": {
+      "best_C": 2.0,
+      "best_class_weight": "balanced",
+      "best_cv_macro_f1": 0.44383540093996193,
+      "table": [
+        {
+          "C": 0.5,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.439697960673112,
+          "cv_std": 0.0002375520532591064
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.4408229381173623,
+          "cv_std": 0.004299502497451181
+        },
+        {
+          "C": 2.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.44383540093996193,
+          "cv_std": 0.002493896860933438
+        },
+        {
+          "C": 4.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.44109017083231167,
+          "cv_std": 0.0021868000171066334
+        },
+        {
+          "C": 8.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.43542407459609717,
+          "cv_std": 0.0026613426181151677
+        },
+        {
+          "C": 0.5,
+          "class_weight": "none",
+          "cv_macro_f1": 0.379622409104494,
+          "cv_std": 0.011095433947875816
+        },
+        {
+          "C": 1.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.39668633713959595,
+          "cv_std": 0.006962213193868376
+        },
+        {
+          "C": 2.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.4122256574521887,
+          "cv_std": 0.014383861401700889
+        },
+        {
+          "C": 4.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.4222348962085432,
+          "cv_std": 0.00859984490340176
+        },
+        {
+          "C": 8.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.42086516151509074,
+          "cv_std": 0.004624400648657389
+        }
+      ],
+      "seconds": 116.8
+    },
+    "feedback": {
+      "best_C": 2.0,
+      "best_class_weight": "balanced",
+      "best_cv_macro_f1": 0.7213073569334006,
+      "table": [
+        {
+          "C": 0.5,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.7161687339672381,
+          "cv_std": 0.0035963900400031758
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.7210200297514486,
+          "cv_std": 0.0072866836552577955
+        },
+        {
+          "C": 2.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.7213073569334006,
+          "cv_std": 0.005692216437424153
+        },
+        {
+          "C": 4.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.7209326388585571,
+          "cv_std": 0.0052504789695161525
+        },
+        {
+          "C": 8.0,
+          "class_weight": "balanced",
+          "cv_macro_f1": 0.7175038112466504,
+          "cv_std": 0.00846911245586796
+        },
+        {
+          "C": 0.5,
+          "class_weight": "none",
+          "cv_macro_f1": 0.709130789728952,
+          "cv_std": 0.005296600204568844
+        },
+        {
+          "C": 1.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.718235727091025,
+          "cv_std": 0.010761140433254355
+        },
+        {
+          "C": 2.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.7198783020217356,
+          "cv_std": 0.008361046000349865
+        },
+        {
+          "C": 4.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.7151864666484761,
+          "cv_std": 0.010740286095566789
+        },
+        {
+          "C": 8.0,
+          "class_weight": "none",
+          "cv_macro_f1": 0.7140502951105208,
+          "cv_std": 0.010165571339593378
+        }
+      ],
+      "seconds": 37.0
+    },
+    "stemming": [
+      {
+        "stemming": "no stemming",
+        "rating cv macro-F1": 0.44383540093996193,
+        "feedback cv macro-F1": 0.7213073569334006
+      },
+      {
+        "stemming": "Snowball stemming",
+        "rating cv macro-F1": 0.442769468852497,
+        "feedback cv macro-F1": 0.7212540068495708
+      }
+    ],
+    "use_stemming": false
+  },
+  "amazon_test": {
+    "n": 7952,
+    "rating": {
+      "n": 7952,
+      "accuracy": 0.6495221327967807,
+      "macro_f1": 0.4461713061475794,
+      "mae": 0.5259054325955734,
+      "within_one": 0.8871981891348089,
+      "qwk": 0.7069791592206947,
+      "confusion_matrix": [
+        [
+          433,
+          137,
+          103,
+          21,
+          48
+        ],
+        [
+          130,
+          80,
+          101,
+          49,
+          21
+        ],
+        [
+          95,
+          116,
+          203,
+          139,
+          62
+        ],
+        [
+          44,
+          58,
+          154,
+          452,
+          321
+        ],
+        [
+          125,
+          66,
+          205,
+          792,
+          3997
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "feedback_type": {
+      "n": 7952,
+      "accuracy": 0.835387323943662,
+      "macro_f1": 0.7398899944536059,
+      "report": {
+        "positive": {
+          "precision": 0.9488615154908548,
+          "recall": 0.8885005242922055,
+          "f1-score": 0.9176895306859206,
+          "support": 5722.0
+        },
+        "negative": {
+          "precision": 0.6350435624394967,
+          "recall": 0.7200878155872668,
+          "f1-score": 0.6748971193415638,
+          "support": 911.0
+        },
+        "mixed": {
+          "precision": 0.57847533632287,
+          "recall": 0.6846095526914329,
+          "f1-score": 0.6270833333333333,
+          "support": 1319.0
+        },
+        "accuracy": 0.835387323943662,
+        "macro avg": {
+          "precision": 0.7207934714177405,
+          "recall": 0.7643992975236351,
+          "f1-score": 0.7398899944536059,
+          "support": 7952.0
+        },
+        "weighted avg": {
+          "precision": 0.8514737481930228,
+          "recall": 0.835387323943662,
+          "f1-score": 0.8416717413193748,
+          "support": 7952.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          5084,
+          164,
+          474
+        ],
+        [
+          71,
+          656,
+          184
+        ],
+        [
+          203,
+          213,
+          903
+        ]
+      ],
+      "labels": [
+        "positive",
+        "negative",
+        "mixed"
+      ]
+    },
+    "departments": {
+      "n": 7952,
+      "micro_precision": 0.9682702149437052,
+      "micro_recall": 0.9828571428571429,
+      "micro_f1": 0.9755091518432586,
+      "macro_precision": 0.9503260412213411,
+      "macro_recall": 0.9291002777283232,
+      "macro_f1": 0.9390870405406616,
+      "samples_f1": 0.9803975639551595,
+      "subset_accuracy": 0.9457997987927566,
+      "hamming_loss": 0.009955566733735748,
+      "per_class": {
+        "Product": {
+          "precision": 0.9683222526398123,
+          "recall": 0.9977165883143049,
+          "f1": 0.9827996824556761,
+          "support": 7445
+        },
+        "Delivery": {
+          "precision": 0.9761904761904762,
+          "recall": 0.9111111111111111,
+          "f1": 0.9425287356321839,
+          "support": 450
+        },
+        "Customer Service": {
+          "precision": 0.8446601941747572,
+          "recall": 0.8787878787878788,
+          "f1": 0.8613861386138614,
+          "support": 99
+        },
+        "Billing & Payments": {
+          "precision": 0.9778420038535646,
+          "recall": 0.9602649006622517,
+          "f1": 0.9689737470167065,
+          "support": 1057
+        },
+        "Returns & Refunds": {
+          "precision": 0.9720930232558139,
+          "recall": 0.9457013574660633,
+          "f1": 0.9587155963302753,
+          "support": 221
+        },
+        "Website & App": {
+          "precision": 0.9628482972136223,
+          "recall": 0.8810198300283286,
+          "f1": 0.9201183431952663,
+          "support": 353
+        }
+      }
+    },
+    "primary_department": {
+      "n": 7952,
+      "accuracy": 0.9224094567404426,
+      "macro_f1": 0.7038588566450646,
+      "report": {
+        "Product": {
+          "precision": 0.9893325645091539,
+          "recall": 0.9304501084598699,
+          "f1-score": 0.958988332285335,
+          "support": 7376.0
+        },
+        "Delivery": {
+          "precision": 0.5458937198067633,
+          "recall": 0.7793103448275862,
+          "f1-score": 0.6420454545454546,
+          "support": 145.0
+        },
+        "Customer Service": {
+          "precision": 0.7941176470588235,
+          "recall": 0.6585365853658537,
+          "f1-score": 0.72,
+          "support": 41.0
+        },
+        "Billing & Payments": {
+          "precision": 0.35546875,
+          "recall": 0.8425925925925926,
+          "f1-score": 0.5,
+          "support": 216.0
+        },
+        "Returns & Refunds": {
+          "precision": 0.6349206349206349,
+          "recall": 0.851063829787234,
+          "f1-score": 0.7272727272727273,
+          "support": 47.0
+        },
+        "Website & App": {
+          "precision": 0.5527638190954773,
+          "recall": 0.8661417322834646,
+          "f1-score": 0.6748466257668712,
+          "support": 127.0
+        },
+        "accuracy": 0.9224094567404426,
+        "macro avg": {
+          "precision": 0.6454161892318088,
+          "recall": 0.8213491988861003,
+          "f1-score": 0.7038588566450646,
+          "support": 7952.0
+        },
+        "weighted avg": {
+          "precision": 0.9539554745456873,
+          "recall": 0.9224094567404426,
+          "f1-score": 0.9336018447560277,
+          "support": 7952.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          6863,
+          93,
+          6,
+          319,
+          19,
+          76
+        ],
+        [
+          17,
+          113,
+          1,
+          10,
+          2,
+          2
+        ],
+        [
+          9,
+          1,
+          27,
+          1,
+          1,
+          2
+        ],
+        [
+          24,
+          0,
+          0,
+          182,
+          1,
+          9
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          40,
+          0
+        ],
+        [
+          17,
+          0,
+          0,
+          0,
+          0,
+          110
+        ]
+      ],
+      "labels": [
+        "Product",
+        "Delivery",
+        "Customer Service",
+        "Billing & Payments",
+        "Returns & Refunds",
+        "Website & App"
+      ]
+    },
+    "issues": {
+      "n": 7952,
+      "micro_precision": 0.9606060606060606,
+      "micro_recall": 1.0,
+      "micro_f1": 0.9799072642967542,
+      "macro_precision": 0.8889808252689138,
+      "macro_recall": 0.8947368421052632,
+      "macro_f1": 0.8917754988057182,
+      "samples_f1": 0.07287055667337358,
+      "subset_accuracy": 0.9967303822937625,
+      "hamming_loss": 0.00017208514243354867,
+      "per_class": {
+        "poor_quality": {
+          "precision": 0.9545454545454546,
+          "recall": 1.0,
+          "f1": 0.9767441860465116,
+          "support": 189
+        },
+        "defective_product": {
+          "precision": 0.9360902255639098,
+          "recall": 1.0,
+          "f1": 0.9669902912621359,
+          "support": 249
+        },
+        "not_as_described": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 77
+        },
+        "late_delivery": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "damaged_package": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "lost_package": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "wrong_item": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        "slow_response": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "rude_staff": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "unresolved_issue": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "overcharged": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "hidden_fees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "payment_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "refund_delay": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "difficult_return": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "refund_denied": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "app_crash": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 20
+        },
+        "checkout_problem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "login_problem": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        }
+      }
+    }
+  },
+  "gold_amazon": {
+    "n": 160,
+    "rating": {
+      "n": 160,
+      "accuracy": 0.59375,
+      "macro_f1": 0.43622900113302593,
+      "mae": 0.5875,
+      "within_one": 0.86875,
+      "qwk": 0.8036529680365296,
+      "confusion_matrix": [
+        [
+          26,
+          9,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          2,
+          5,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          5,
+          4,
+          3
+        ],
+        [
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          10,
+          57
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "discrepancy": {
+      "true_mismatches": 0,
+      "flagged": 21,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "feedback_type": {
+      "n": 160,
+      "accuracy": 0.75,
+      "macro_f1": 0.7197783759864297,
+      "report": {
+        "positive": {
+          "precision": 0.8767123287671232,
+          "recall": 0.8421052631578947,
+          "f1-score": 0.8590604026845637,
+          "support": 76.0
+        },
+        "negative": {
+          "precision": 0.8918918918918919,
+          "recall": 0.6111111111111112,
+          "f1-score": 0.7252747252747253,
+          "support": 54.0
+        },
+        "mixed": {
+          "precision": 0.46,
+          "recall": 0.7666666666666667,
+          "f1-score": 0.575,
+          "support": 30.0
+        },
+        "accuracy": 0.75,
+        "macro avg": {
+          "precision": 0.7428680735530051,
+          "recall": 0.7399610136452242,
+          "f1-score": 0.7197783759864297,
+          "support": 160.0
+        },
+        "weighted avg": {
+          "precision": 0.803701869677897,
+          "recall": 0.75,
+          "f1-score": 0.7606464110553877,
+          "support": 160.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          64,
+          3,
+          9
+        ],
+        [
+          3,
+          33,
+          18
+        ],
+        [
+          6,
+          1,
+          23
+        ]
+      ],
+      "labels": [
+        "positive",
+        "negative",
+        "mixed"
+      ]
+    },
+    "departments": {
+      "n": 160,
+      "micro_precision": 0.872093023255814,
+      "micro_recall": 0.8364312267657993,
+      "micro_f1": 0.8538899430740038,
+      "macro_precision": 0.8100088311610779,
+      "macro_recall": 0.8150990831115054,
+      "macro_f1": 0.7971791328755938,
+      "samples_f1": 0.8496875000000002,
+      "subset_accuracy": 0.64375,
+      "hamming_loss": 0.08020833333333334,
+      "per_class": {
+        "Product": {
+          "precision": 0.9280575539568345,
+          "recall": 0.8775510204081632,
+          "f1": 0.9020979020979021,
+          "support": 147
+        },
+        "Delivery": {
+          "precision": 0.7241379310344828,
+          "recall": 0.9130434782608695,
+          "f1": 0.8076923076923077,
+          "support": 23
+        },
+        "Customer Service": {
+          "precision": 0.9230769230769231,
+          "recall": 0.75,
+          "f1": 0.8275862068965517,
+          "support": 16
+        },
+        "Billing & Payments": {
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1": 0.8125,
+          "support": 54
+        },
+        "Returns & Refunds": {
+          "precision": 0.9444444444444444,
+          "recall": 0.85,
+          "f1": 0.8947368421052632,
+          "support": 20
+        },
+        "Website & App": {
+          "precision": 0.4117647058823529,
+          "recall": 0.7777777777777778,
+          "f1": 0.5384615384615384,
+          "support": 9
+        }
+      }
+    },
+    "primary_department": {
+      "n": 160,
+      "accuracy": 0.66875,
+      "macro_f1": 0.437198570237525,
+      "report": {
+        "Product": {
+          "precision": 0.8736842105263158,
+          "recall": 0.6916666666666667,
+          "f1-score": 0.772093023255814,
+          "support": 120.0
+        },
+        "Delivery": {
+          "precision": 0.5333333333333333,
+          "recall": 0.8,
+          "f1-score": 0.64,
+          "support": 10.0
+        },
+        "Customer Service": {
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.25,
+          "support": 3.0
+        },
+        "Billing & Payments": {
+          "precision": 0.37037037037037035,
+          "recall": 0.5263157894736842,
+          "f1-score": 0.43478260869565216,
+          "support": 19.0
+        },
+        "Returns & Refunds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Website & App": {
+          "precision": 0.4166666666666667,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.5263157894736842,
+          "support": 7.0
+        },
+        "accuracy": 0.66875,
+        "macro avg": {
+          "precision": 0.39900909681611435,
+          "recall": 0.5109335839598997,
+          "f1-score": 0.437198570237525,
+          "support": 160.0
+        },
+        "weighted avg": {
+          "precision": 0.7545571393762184,
+          "recall": 0.66875,
+          "f1-score": 0.698414018013943,
+          "support": 160.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          83,
+          6,
+          3,
+          16,
+          6,
+          6
+        ],
+        [
+          2,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          7,
+          1,
+          1,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "labels": [
+        "Product",
+        "Delivery",
+        "Customer Service",
+        "Billing & Payments",
+        "Returns & Refunds",
+        "Website & App"
+      ]
+    },
+    "issues": {
+      "n": 160,
+      "micro_precision": 0.8055555555555556,
+      "micro_recall": 0.3972602739726027,
+      "micro_f1": 0.5321100917431193,
+      "macro_precision": 0.35776942355889724,
+      "macro_recall": 0.1850250626566416,
+      "macro_f1": 0.23203842940685043,
+      "samples_f1": 0.13833333333333334,
+      "subset_accuracy": 0.71875,
+      "hamming_loss": 0.016776315789473684,
+      "per_class": {
+        "poor_quality": {
+          "precision": 0.9166666666666666,
+          "recall": 0.4583333333333333,
+          "f1": 0.6111111111111112,
+          "support": 24
+        },
+        "defective_product": {
+          "precision": 0.7142857142857143,
+          "recall": 0.35714285714285715,
+          "f1": 0.47619047619047616,
+          "support": 14
+        },
+        "not_as_described": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285714,
+          "support": 8
+        },
+        "late_delivery": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "support": 5
+        },
+        "damaged_package": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 6
+        },
+        "lost_package": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "wrong_item": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "slow_response": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "rude_staff": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "unresolved_issue": {
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "support": 6
+        },
+        "overcharged": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "hidden_fees": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "payment_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "refund_delay": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "difficult_return": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "refund_denied": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "app_crash": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "checkout_problem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "login_problem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        }
+      }
+    },
+    "by_pool": {
+      "complaint": {
+        "rating_acc": 0.475,
+        "rating_macro_f1": 0.17360544217687074,
+        "rating_mae": 0.75,
+        "feedback_acc": 0.625,
+        "feedback_macro_f1": 0.4083660130718954,
+        "departments_micro_f1": 0.8070175438596491,
+        "primary_acc": 0.5,
+        "issues_micro_f1": 0.4444444444444444,
+        "issues_micro_precision": 0.7,
+        "issues_micro_recall": 0.32558139534883723
+      },
+      "random": {
+        "rating_acc": 0.65,
+        "rating_macro_f1": 0.3969924812030075,
+        "rating_mae": 0.4666666666666667,
+        "feedback_acc": 0.8333333333333334,
+        "feedback_macro_f1": 0.7609403254972875,
+        "departments_micro_f1": 0.87248322147651,
+        "primary_acc": 0.7833333333333333,
+        "issues_micro_f1": 0.42857142857142855,
+        "issues_micro_precision": 1.0,
+        "issues_micro_recall": 0.2727272727272727
+      },
+      "service": {
+        "rating_acc": 0.6166666666666667,
+        "rating_macro_f1": 0.4876692343604108,
+        "rating_mae": 0.6,
+        "feedback_acc": 0.75,
+        "feedback_macro_f1": 0.6985145573380868,
+        "departments_micro_f1": 0.8792270531400966,
+        "primary_acc": 0.6666666666666666,
+        "issues_micro_f1": 0.75,
+        "issues_micro_precision": 0.9230769230769231,
+        "issues_micro_recall": 0.631578947368421
+      }
+    }
+  },
+  "gold_dev": {
+    "n": 64,
+    "rating": {
+      "n": 64,
+      "accuracy": 0.5,
+      "macro_f1": 0.44098517761308464,
+      "mae": 0.75,
+      "within_one": 0.84375,
+      "qwk": 0.7011128775834659,
+      "confusion_matrix": [
+        [
+          13,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          10,
+          5,
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          10
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "discrepancy": {
+      "true_mismatches": 3,
+      "flagged": 11,
+      "precision": 0.18181818181818182,
+      "recall": 0.6666666666666666
+    },
+    "feedback_type": {
+      "n": 64,
+      "accuracy": 0.859375,
+      "macro_f1": 0.8545787545787547,
+      "report": {
+        "positive": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.9285714285714286,
+          "support": 14.0
+        },
+        "negative": {
+          "precision": 0.9354838709677419,
+          "recall": 0.8529411764705882,
+          "f1-score": 0.8923076923076924,
+          "support": 34.0
+        },
+        "mixed": {
+          "precision": 0.6842105263157895,
+          "recall": 0.8125,
+          "f1-score": 0.7428571428571429,
+          "support": 16.0
+        },
+        "accuracy": 0.859375,
+        "macro avg": {
+          "precision": 0.8494219419516532,
+          "recall": 0.8646708683473389,
+          "f1-score": 0.8545787545787547,
+          "support": 64.0
+        },
+        "weighted avg": {
+          "precision": 0.8711534380305602,
+          "recall": 0.859375,
+          "f1-score": 0.8628777472527474,
+          "support": 64.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          29,
+          5
+        ],
+        [
+          1,
+          2,
+          13
+        ]
+      ],
+      "labels": [
+        "positive",
+        "negative",
+        "mixed"
+      ]
+    },
+    "departments": {
+      "n": 64,
+      "micro_precision": 0.7807017543859649,
+      "micro_recall": 0.89,
+      "micro_f1": 0.8317757009345794,
+      "macro_precision": 0.8758454106280192,
+      "macro_recall": 0.8732818379877204,
+      "macro_f1": 0.8638879828948323,
+      "samples_f1": 0.8276041666666667,
+      "subset_accuracy": 0.546875,
+      "hamming_loss": 0.09375,
+      "per_class": {
+        "Product": {
+          "precision": 0.5217391304347826,
+          "recall": 0.8888888888888888,
+          "f1": 0.6575342465753424,
+          "support": 27
+        },
+        "Delivery": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 24
+        },
+        "Customer Service": {
+          "precision": 0.9333333333333333,
+          "recall": 0.8235294117647058,
+          "f1": 0.875,
+          "support": 17
+        },
+        "Billing & Payments": {
+          "precision": 0.8,
+          "recall": 0.7272727272727273,
+          "f1": 0.7619047619047619,
+          "support": 11
+        },
+        "Returns & Refunds": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "Website & App": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "support": 10
+        }
+      }
+    },
+    "primary_department": {
+      "n": 64,
+      "accuracy": 0.859375,
+      "macro_f1": 0.8429639804639804,
+      "report": {
+        "Product": {
+          "precision": 0.75,
+          "recall": 0.9375,
+          "f1-score": 0.8333333333333334,
+          "support": 16.0
+        },
+        "Delivery": {
+          "precision": 0.9,
+          "recall": 0.9473684210526315,
+          "f1-score": 0.9230769230769231,
+          "support": 19.0
+        },
+        "Customer Service": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 5.0
+        },
+        "Billing & Payments": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.7692307692307693,
+          "support": 7.0
+        },
+        "Returns & Refunds": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 8.0
+        },
+        "Website & App": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.875,
+          "support": 9.0
+        },
+        "accuracy": 0.859375,
+        "macro avg": {
+          "precision": 0.8805555555555555,
+          "recall": 0.8211553188526873,
+          "f1-score": 0.8429639804639804,
+          "support": 64.0
+        },
+        "weighted avg": {
+          "precision": 0.8739583333333334,
+          "recall": 0.859375,
+          "f1-score": 0.8591961423992674,
+          "support": 64.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          6,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "labels": [
+        "Product",
+        "Delivery",
+        "Customer Service",
+        "Billing & Payments",
+        "Returns & Refunds",
+        "Website & App"
+      ]
+    },
+    "issues": {
+      "n": 64,
+      "micro_precision": 0.9836065573770492,
+      "micro_recall": 0.9090909090909091,
+      "micro_f1": 0.9448818897637795,
+      "macro_precision": 0.9924812030075189,
+      "macro_recall": 0.9166666666666667,
+      "macro_f1": 0.939788281893545,
+      "samples_f1": 0.6666666666666666,
+      "subset_accuracy": 0.890625,
+      "hamming_loss": 0.005756578947368421,
+      "per_class": {
+        "poor_quality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "defective_product": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.9230769230769231,
+          "support": 6
+        },
+        "not_as_described": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "late_delivery": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "support": 6
+        },
+        "damaged_package": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "lost_package": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "wrong_item": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "slow_response": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        "rude_staff": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "unresolved_issue": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "overcharged": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "hidden_fees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "payment_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "refund_delay": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "difficult_return": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "refund_denied": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "app_crash": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "checkout_problem": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "login_problem": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        }
+      }
+    }
+  },
+  "gold_holdout": {
+    "n": 50,
+    "rating": {
+      "n": 50,
+      "accuracy": 0.56,
+      "macro_f1": 0.5046855921855922,
+      "mae": 0.62,
+      "within_one": 0.9,
+      "qwk": 0.769062157507437,
+      "confusion_matrix": [
+        [
+          9,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          11,
+          5,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          11
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "discrepancy": {
+      "true_mismatches": 0,
+      "flagged": 5,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "feedback_type": {
+      "n": 50,
+      "accuracy": 0.82,
+      "macro_f1": 0.7751044932079415,
+      "report": {
+        "positive": {
+          "precision": 0.75,
+          "recall": 0.9230769230769231,
+          "f1-score": 0.8275862068965517,
+          "support": 13.0
+        },
+        "negative": {
+          "precision": 0.9230769230769231,
+          "recall": 0.8275862068965517,
+          "f1-score": 0.8727272727272727,
+          "support": 29.0
+        },
+        "mixed": {
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1-score": 0.625,
+          "support": 8.0
+        },
+        "accuracy": 0.82,
+        "macro avg": {
+          "precision": 0.7660256410256411,
+          "recall": 0.7918877099911583,
+          "f1-score": 0.7751044932079415,
+          "support": 50.0
+        },
+        "weighted avg": {
+          "precision": 0.8303846153846155,
+          "recall": 0.82,
+          "f1-score": 0.8213542319749216,
+          "support": 50.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          3,
+          24,
+          2
+        ],
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      "labels": [
+        "positive",
+        "negative",
+        "mixed"
+      ]
+    },
+    "departments": {
+      "n": 50,
+      "micro_precision": 0.620253164556962,
+      "micro_recall": 0.7205882352941176,
+      "micro_f1": 0.6666666666666666,
+      "macro_precision": 0.8174603174603176,
+      "macro_recall": 0.7046023965141611,
+      "macro_f1": 0.7063882596960781,
+      "samples_f1": 0.6406666666666666,
+      "subset_accuracy": 0.38,
+      "hamming_loss": 0.16333333333333333,
+      "per_class": {
+        "Product": {
+          "precision": 0.40476190476190477,
+          "recall": 1.0,
+          "f1": 0.576271186440678,
+          "support": 17
+        },
+        "Delivery": {
+          "precision": 0.7857142857142857,
+          "recall": 0.6470588235294118,
+          "f1": 0.7096774193548387,
+          "support": 17
+        },
+        "Customer Service": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 10
+        },
+        "Billing & Payments": {
+          "precision": 0.7142857142857143,
+          "recall": 0.625,
+          "f1": 0.6666666666666666,
+          "support": 8
+        },
+        "Returns & Refunds": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 7
+        },
+        "Website & App": {
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "f1": 0.7142857142857143,
+          "support": 9
+        }
+      }
+    },
+    "primary_department": {
+      "n": 50,
+      "accuracy": 0.52,
+      "macro_f1": 0.48954101454101456,
+      "report": {
+        "Product": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1-score": 0.6153846153846154,
+          "support": 15.0
+        },
+        "Delivery": {
+          "precision": 0.36363636363636365,
+          "recall": 0.4,
+          "f1-score": 0.38095238095238093,
+          "support": 10.0
+        },
+        "Customer Service": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1-score": 0.25,
+          "support": 5.0
+        },
+        "Billing & Payments": {
+          "precision": 0.75,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.5454545454545454,
+          "support": 7.0
+        },
+        "Returns & Refunds": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1-score": 0.6,
+          "support": 5.0
+        },
+        "Website & App": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1-score": 0.5454545454545454,
+          "support": 8.0
+        },
+        "accuracy": 0.52,
+        "macro avg": {
+          "precision": 0.5911616161616161,
+          "recall": 0.4672619047619048,
+          "f1-score": 0.48954101454101456,
+          "support": 50.0
+        },
+        "weighted avg": {
+          "precision": 0.581060606060606,
+          "recall": 0.52,
+          "f1-score": 0.5094422244422244,
+          "support": 50.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          12,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          1,
+          3
+        ]
+      ],
+      "labels": [
+        "Product",
+        "Delivery",
+        "Customer Service",
+        "Billing & Payments",
+        "Returns & Refunds",
+        "Website & App"
+      ]
+    },
+    "issues": {
+      "n": 50,
+      "micro_precision": 0.8,
+      "micro_recall": 0.2727272727272727,
+      "micro_f1": 0.4067796610169492,
+      "macro_precision": 0.45614035087719296,
+      "macro_recall": 0.2666666666666666,
+      "macro_f1": 0.3192982456140351,
+      "samples_f1": 0.18666666666666665,
+      "subset_accuracy": 0.4,
+      "hamming_loss": 0.03684210526315789,
+      "per_class": {
+        "poor_quality": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        },
+        "defective_product": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "not_as_described": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "late_delivery": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "damaged_package": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 3
+        },
+        "lost_package": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "wrong_item": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "slow_response": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 3
+        },
+        "rude_staff": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "unresolved_issue": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "overcharged": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "hidden_fees": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "payment_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "refund_delay": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "difficult_return": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "refund_denied": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "app_crash": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "checkout_problem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "login_problem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        }
+      }
+    }
+  },
+  "text_vs_stars": {
+    "n": 7952,
+    "exact_agreement": 0.6495221327967807,
+    "within_one": 0.8871981891348089,
+    "flagged_share": 0.11280181086519114,
+    "text_lower_than_stars": 0.07457243460764587,
+    "text_higher_than_stars": 0.03822937625754527,
+    "mean_expected_minus_stars": -0.2981664989939638,
+    "confusion": [
+      [
+        433,
+        137,
+        103,
+        21,
+        48
+      ],
+      [
+        130,
+        80,
+        101,
+        49,
+        21
+      ],
+      [
+        95,
+        116,
+        203,
+        139,
+        62
+      ],
+      [
+        44,
+        58,
+        154,
+        452,
+        321
+      ],
+      [
+        125,
+        66,
+        205,
+        792,
+        3997
+      ]
+    ],
+    "examples": [
+      {
+        "review_id": "5f1ed0a514bad761",
+        "stars": 1,
+        "text_rating": 5,
+        "expected": 4.98,
+        "excerpt": "My Dad love it"
+      },
+      {
+        "review_id": "39169a6871ce5865",
+        "stars": 5,
+        "text_rating": 1,
+        "expected": 1.09,
+        "excerpt": "Useless."
+      },
+      {
+        "review_id": "2b8e1199b90dda3c",
+        "stars": 5,
+        "text_rating": 1,
+        "expected": 1.15,
+        "excerpt": "Just be careful to not get carried away with their products. Read the reviews."
+      },
+      {
+        "review_id": "6ec387b64a975d0f",
+        "stars": 5,
+        "text_rating": 1,
+        "expected": 1.16,
+        "excerpt": "It a television station. An I\u2019m not using it because It has to be paid for. I thad been deleted ."
+      }
+    ],
+    "by_derived_feedback": {
+      "positive": {
+        "n": 5722,
+        "accuracy": 0.7387277175812653,
+        "mae": 0.37312128626354424,
+        "within_one": 0.9349877665152044
+      },
+      "negative": {
+        "n": 911,
+        "accuracy": 0.5027442371020856,
+        "mae": 0.7618002195389681,
+        "within_one": 0.8309549945115258
+      },
+      "mixed": {
+        "n": 1319,
+        "accuracy": 0.3639120545868082,
+        "mae": 1.0257771038665655,
+        "within_one": 0.7187263078089462
+      }
+    }
+  },
+  "mixed_analysis": {
+    "n_gold_mixed": 30,
+    "mixed_recall": 0.7666666666666667,
+    "mixed_precision": 0.46,
+    "mixed_predicted_as": {
+      "mixed": 23,
+      "positive": 6,
+      "negative": 1
+    },
+    "mixed_by_stars": {
+      "1": 4,
+      "2": 1,
+      "3": 12,
+      "4": 7,
+      "5": 6
+    },
+    "stars_rule_mixed_recall": 0.4,
+    "rules_changed": 2,
+    "rules_fixed": 2,
+    "rules_broke": 0,
+    "errors": [
+      {
+        "review_id": "b5902411a2a7a188",
+        "stars": 4,
+        "gold": "negative",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 1,
+        "issues": "poor_quality",
+        "excerpt": "I was excited to order this box for my 4 year old cat. I was very disappointed when it arrived. The items were cheap and nothing special. Three of the items my "
+      },
+      {
+        "review_id": "03540dcb2d45a212",
+        "stars": 4,
+        "gold": "negative",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 2,
+        "issues": "poor_quality",
+        "excerpt": "The silver on these headphones is plastic and looks quite cheap in person. For the price and sound quality, I think there are a lot of other options for a lower"
+      },
+      {
+        "review_id": "f90ec4b633eab261",
+        "stars": 5,
+        "gold": "positive",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 4,
+        "issues": "",
+        "excerpt": "Pretty dress. Runs a little large and it does cover problem areas. If you are not curvy, go one size down. I would suggest to dry clean and not machine wash to "
+      },
+      {
+        "review_id": "49cf61317c88d8ce",
+        "stars": 5,
+        "gold": "positive",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 5,
+        "issues": "",
+        "excerpt": "My computer crashed, and it was VERY SIMPLE to reinstall TurboTax on my new computer. I then opened my back-up tax file and was able to file my taxes. Everythin"
+      },
+      {
+        "review_id": "948f6b629b579ce5",
+        "stars": 4,
+        "gold": "mixed",
+        "predicted": "positive",
+        "classifier_before_rules": "positive",
+        "predicted_rating": 4,
+        "issues": "",
+        "excerpt": "I am 5'6\" and currently wear size 16/18. I usually order 2XL when it comes to unknown brands online, but I looked at the size chart and it suggested the XL. I w"
+      },
+      {
+        "review_id": "8750192bbea3d7ec",
+        "stars": 5,
+        "gold": "positive",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 3,
+        "issues": "",
+        "excerpt": "it only takes a few minutes to learn how to play it but it takes a long time to beat it"
+      },
+      {
+        "review_id": "e30b9ef32e5e1c59",
+        "stars": 5,
+        "gold": "positive",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 3,
+        "issues": "",
+        "excerpt": "This phone case is very much like the Kate Spade phone case I already have in the way it wraps your phone with the interior rubbery piece, and the exterior hard"
+      },
+      {
+        "review_id": "e2579af294fb1027",
+        "stars": 1,
+        "gold": "negative",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 2,
+        "issues": "",
+        "excerpt": "As everyone else has said, in game charges, lots. does not come with as many free games. Too bad :("
+      },
+      {
+        "review_id": "1dd64088aeb02744",
+        "stars": 2,
+        "gold": "negative",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 1,
+        "issues": "",
+        "excerpt": "This is a great concept for an app that blends written instruction with video to help teach basic yoga moves. Unfortunately, it's not very usable. The videos ar"
+      },
+      {
+        "review_id": "b84dbe1915006372",
+        "stars": 5,
+        "gold": "positive",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 5,
+        "issues": "",
+        "excerpt": "Good solid state drive. I had an older Kingston. still works too. This SSD was to upgrade an HP laptop that was slow as a snail using a lousy mechanic hdd.. Thi"
+      },
+      {
+        "review_id": "f5046c774d87fce4",
+        "stars": 1,
+        "gold": "negative",
+        "predicted": "mixed",
+        "classifier_before_rules": "mixed",
+        "predicted_rating": 3,
+        "issues": "defective_product",
+        "excerpt": "Replacement for same one bought in 2017. Five years not long for a switch. . Replacement works ok when it was in my hand but would not work after screw\u2019s snugge"
+      },
+      {
+        "review_id": "af7252d400349bbd",
+        "stars": 3,
+        "gold": "mixed",
+        "predicted": "negative",
+        "classifier_before_rules": "negative",
+        "predicted_rating": 4,
+        "issues": "poor_quality",
+        "excerpt": "Well, I'm not impressed by this unit. It works and is fine for basic stuff like a kids movie night in the back yard. As a alternative to a regular television, k"
+      }
+    ]
+  },
+  "comparisons": {
+    "issues": [
+      {
+        "dataset": "gold_amazon",
+        "method": "rules",
+        "micro_precision": 0.8,
+        "micro_recall": 0.3835616438356164,
+        "micro_f1": 0.5185185185185185,
+        "macro_f1": 0.22994987468671677
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "rules",
+        "micro_precision": 1.0,
+        "micro_recall": 0.9090909090909091,
+        "micro_f1": 0.9523809523809523,
+        "macro_f1": 0.9438368648894965
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "rules",
+        "micro_precision": 0.8571428571428571,
+        "micro_recall": 0.2727272727272727,
+        "micro_f1": 0.41379310344827586,
+        "macro_f1": 0.3192982456140351
+      },
+      {
+        "dataset": "gold_amazon",
+        "method": "model",
+        "micro_precision": 0.9230769230769231,
+        "micro_recall": 0.1643835616438356,
+        "micro_f1": 0.27906976744186046,
+        "macro_f1": 0.08767790619925495
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "model",
+        "micro_precision": 0.8,
+        "micro_recall": 0.06060606060606061,
+        "micro_f1": 0.11267605633802817,
+        "macro_f1": 0.07456140350877193
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "model",
+        "micro_precision": 0.3333333333333333,
+        "micro_recall": 0.022727272727272728,
+        "micro_f1": 0.0425531914893617,
+        "macro_f1": 0.015037593984962405
+      },
+      {
+        "dataset": "gold_amazon",
+        "method": "hybrid",
+        "micro_precision": 0.8055555555555556,
+        "micro_recall": 0.3972602739726027,
+        "micro_f1": 0.5321100917431193,
+        "macro_f1": 0.23203842940685043
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "hybrid",
+        "micro_precision": 0.9836065573770492,
+        "micro_recall": 0.9090909090909091,
+        "micro_f1": 0.9448818897637795,
+        "macro_f1": 0.939788281893545
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "hybrid",
+        "micro_precision": 0.8,
+        "micro_recall": 0.2727272727272727,
+        "micro_f1": 0.4067796610169492,
+        "macro_f1": 0.3192982456140351
+      }
+    ],
+    "departments": [
+      {
+        "dataset": "gold_amazon",
+        "method": "keyword lexicon",
+        "micro_precision": 0.7652582159624414,
+        "micro_recall": 0.6059479553903345,
+        "micro_f1": 0.6763485477178424,
+        "macro_f1": 0.7075238455979497,
+        "subset_accuracy": 0.33125
+      },
+      {
+        "dataset": "gold_amazon",
+        "method": "classifier",
+        "micro_precision": 0.8755020080321285,
+        "micro_recall": 0.8104089219330854,
+        "micro_f1": 0.8416988416988417,
+        "macro_f1": 0.7604547440653834,
+        "subset_accuracy": 0.6375
+      },
+      {
+        "dataset": "gold_amazon",
+        "method": "classifier + aspects",
+        "micro_precision": 0.872093023255814,
+        "micro_recall": 0.8364312267657993,
+        "micro_f1": 0.8538899430740038,
+        "macro_f1": 0.7971791328755938,
+        "subset_accuracy": 0.64375
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "keyword lexicon",
+        "micro_precision": 0.8620689655172413,
+        "micro_recall": 0.75,
+        "micro_f1": 0.8021390374331551,
+        "macro_f1": 0.8129423113118767,
+        "subset_accuracy": 0.53125
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "classifier",
+        "micro_precision": 0.7787610619469026,
+        "micro_recall": 0.88,
+        "micro_f1": 0.8262910798122066,
+        "macro_f1": 0.8607804232804233,
+        "subset_accuracy": 0.53125
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "classifier + aspects",
+        "micro_precision": 0.7807017543859649,
+        "micro_recall": 0.89,
+        "micro_f1": 0.8317757009345794,
+        "macro_f1": 0.8638879828948323,
+        "subset_accuracy": 0.546875
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "keyword lexicon",
+        "micro_precision": 0.8125,
+        "micro_recall": 0.7647058823529411,
+        "micro_f1": 0.7878787878787878,
+        "macro_f1": 0.8096195743254567,
+        "subset_accuracy": 0.5
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "classifier",
+        "micro_precision": 0.6282051282051282,
+        "micro_recall": 0.7205882352941176,
+        "micro_f1": 0.6712328767123288,
+        "macro_f1": 0.7103309120258272,
+        "subset_accuracy": 0.4
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "classifier + aspects",
+        "micro_precision": 0.620253164556962,
+        "micro_recall": 0.7205882352941176,
+        "micro_f1": 0.6666666666666666,
+        "macro_f1": 0.7063882596960781,
+        "subset_accuracy": 0.38
+      }
+    ],
+    "consistency": [
+      {
+        "dataset": "gold_amazon",
+        "method": "classifier only",
+        "accuracy": 0.7375,
+        "macro_f1": 0.7038061276471872
+      },
+      {
+        "dataset": "gold_amazon",
+        "method": "classifier + consistency rules",
+        "accuracy": 0.75,
+        "macro_f1": 0.7197783759864297
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "classifier only",
+        "accuracy": 0.828125,
+        "macro_f1": 0.8061724565756824
+      },
+      {
+        "dataset": "gold_dev",
+        "method": "classifier + consistency rules",
+        "accuracy": 0.859375,
+        "macro_f1": 0.8545787545787547
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "classifier only",
+        "accuracy": 0.82,
+        "macro_f1": 0.7751044932079415
+      },
+      {
+        "dataset": "gold_holdout",
+        "method": "classifier + consistency rules",
+        "accuracy": 0.82,
+        "macro_f1": 0.7751044932079415
+      }
+    ],
+    "training_data": [
+      {
+        "training data": "Synthetic only",
+        "amazon_test rating_acc": 0.42266096579476864,
+        "amazon_test rating_macro_f1": 0.3104649884841754,
+        "amazon_test rating_mae": 1.0492957746478873,
+        "amazon_test feedback_acc": 0.5411217303822937,
+        "amazon_test feedback_macro_f1": 0.5000768808802921,
+        "amazon_test departments_micro_f1": 0.6999146757679181,
+        "amazon_test primary_acc": 0.744466800804829,
+        "amazon_test issues_micro_f1": 0.5797896662094193,
+        "amazon_test issues_micro_precision": 0.4082421120412106,
+        "amazon_test issues_micro_recall": 1.0,
+        "gold_amazon rating_acc": 0.425,
+        "gold_amazon rating_macro_f1": 0.333270828540021,
+        "gold_amazon rating_mae": 1.0,
+        "gold_amazon feedback_acc": 0.53125,
+        "gold_amazon feedback_macro_f1": 0.5337516750560228,
+        "gold_amazon departments_micro_f1": 0.7483221476510067,
+        "gold_amazon primary_acc": 0.6875,
+        "gold_amazon issues_micro_f1": 0.546875,
+        "gold_amazon issues_micro_precision": 0.6363636363636364,
+        "gold_amazon issues_micro_recall": 0.4794520547945205,
+        "gold_dev rating_acc": 0.65625,
+        "gold_dev rating_macro_f1": 0.6455355619989767,
+        "gold_dev rating_mae": 0.359375,
+        "gold_dev feedback_acc": 0.921875,
+        "gold_dev feedback_macro_f1": 0.9217759426092759,
+        "gold_dev departments_micro_f1": 0.9223300970873787,
+        "gold_dev primary_acc": 0.890625,
+        "gold_dev issues_micro_f1": 0.9552238805970149,
+        "gold_dev issues_micro_precision": 0.9411764705882353,
+        "gold_dev issues_micro_recall": 0.9696969696969697,
+        "gold_holdout rating_acc": 0.6,
+        "gold_holdout rating_macro_f1": 0.5284991133961385,
+        "gold_holdout rating_mae": 0.5,
+        "gold_holdout feedback_acc": 0.86,
+        "gold_holdout feedback_macro_f1": 0.8365664160401002,
+        "gold_holdout departments_micro_f1": 0.8322147651006712,
+        "gold_holdout primary_acc": 0.78,
+        "gold_holdout issues_micro_f1": 0.6419753086419753,
+        "gold_holdout issues_micro_precision": 0.7027027027027027,
+        "gold_holdout issues_micro_recall": 0.5909090909090909
+      },
+      {
+        "training data": "Amazon only (final)",
+        "amazon_test rating_acc": 0.6495221327967807,
+        "amazon_test rating_macro_f1": 0.4461713061475794,
+        "amazon_test rating_mae": 0.5259054325955734,
+        "amazon_test feedback_acc": 0.835387323943662,
+        "amazon_test feedback_macro_f1": 0.7398899944536059,
+        "amazon_test departments_micro_f1": 0.9755091518432586,
+        "amazon_test primary_acc": 0.9224094567404426,
+        "amazon_test issues_micro_f1": 0.9799072642967542,
+        "amazon_test issues_micro_precision": 0.9606060606060606,
+        "amazon_test issues_micro_recall": 1.0,
+        "gold_amazon rating_acc": 0.59375,
+        "gold_amazon rating_macro_f1": 0.43622900113302593,
+        "gold_amazon rating_mae": 0.5875,
+        "gold_amazon feedback_acc": 0.75,
+        "gold_amazon feedback_macro_f1": 0.7197783759864297,
+        "gold_amazon departments_micro_f1": 0.8538899430740038,
+        "gold_amazon primary_acc": 0.66875,
+        "gold_amazon issues_micro_f1": 0.5321100917431193,
+        "gold_amazon issues_micro_precision": 0.8055555555555556,
+        "gold_amazon issues_micro_recall": 0.3972602739726027,
+        "gold_dev rating_acc": 0.5,
+        "gold_dev rating_macro_f1": 0.44098517761308464,
+        "gold_dev rating_mae": 0.75,
+        "gold_dev feedback_acc": 0.859375,
+        "gold_dev feedback_macro_f1": 0.8545787545787547,
+        "gold_dev departments_micro_f1": 0.8317757009345794,
+        "gold_dev primary_acc": 0.859375,
+        "gold_dev issues_micro_f1": 0.9448818897637795,
+        "gold_dev issues_micro_precision": 0.9836065573770492,
+        "gold_dev issues_micro_recall": 0.9090909090909091,
+        "gold_holdout rating_acc": 0.56,
+        "gold_holdout rating_macro_f1": 0.5046855921855922,
+        "gold_holdout rating_mae": 0.62,
+        "gold_holdout feedback_acc": 0.82,
+        "gold_holdout feedback_macro_f1": 0.7751044932079415,
+        "gold_holdout departments_micro_f1": 0.6666666666666666,
+        "gold_holdout primary_acc": 0.52,
+        "gold_holdout issues_micro_f1": 0.4067796610169492,
+        "gold_holdout issues_micro_precision": 0.8,
+        "gold_holdout issues_micro_recall": 0.2727272727272727
+      },
+      {
+        "training data": "Amazon + synthetic",
+        "amazon_test rating_acc": 0.6496478873239436,
+        "amazon_test rating_macro_f1": 0.4489030419227258,
+        "amazon_test rating_mae": 0.5238933601609658,
+        "amazon_test feedback_acc": 0.8391599597585513,
+        "amazon_test feedback_macro_f1": 0.7428250447571898,
+        "amazon_test departments_micro_f1": 0.9725808940789136,
+        "amazon_test primary_acc": 0.9190140845070423,
+        "amazon_test issues_micro_f1": 0.9512378094523631,
+        "amazon_test issues_micro_precision": 0.9070100143061517,
+        "amazon_test issues_micro_recall": 1.0,
+        "gold_amazon rating_acc": 0.59375,
+        "gold_amazon rating_macro_f1": 0.44657422429318966,
+        "gold_amazon rating_mae": 0.60625,
+        "gold_amazon feedback_acc": 0.725,
+        "gold_amazon feedback_macro_f1": 0.6861933056865391,
+        "gold_amazon departments_micro_f1": 0.8587570621468926,
+        "gold_amazon primary_acc": 0.675,
+        "gold_amazon issues_micro_f1": 0.5321100917431193,
+        "gold_amazon issues_micro_precision": 0.8055555555555556,
+        "gold_amazon issues_micro_recall": 0.3972602739726027,
+        "gold_dev rating_acc": 0.515625,
+        "gold_dev rating_macro_f1": 0.46944831591173053,
+        "gold_dev rating_mae": 0.71875,
+        "gold_dev feedback_acc": 0.875,
+        "gold_dev feedback_macro_f1": 0.86007326007326,
+        "gold_dev departments_micro_f1": 0.9230769230769231,
+        "gold_dev primary_acc": 0.890625,
+        "gold_dev issues_micro_f1": 0.953125,
+        "gold_dev issues_micro_precision": 0.9838709677419355,
+        "gold_dev issues_micro_recall": 0.9242424242424242,
+        "gold_holdout rating_acc": 0.56,
+        "gold_holdout rating_macro_f1": 0.5011717673007996,
+        "gold_holdout rating_mae": 0.64,
+        "gold_holdout feedback_acc": 0.84,
+        "gold_holdout feedback_macro_f1": 0.8119174942704355,
+        "gold_holdout departments_micro_f1": 0.7692307692307693,
+        "gold_holdout primary_acc": 0.62,
+        "gold_holdout issues_micro_f1": 0.46875,
+        "gold_holdout issues_micro_precision": 0.75,
+        "gold_holdout issues_micro_recall": 0.3409090909090909
+      }
+    ]
+  },
+  "model": {
+    "path": "models/review_analyzer.joblib",
+    "fit_seconds": 252.5,
+    "n_features_text": 70000,
+    "settings": {
+      "C_rating": 2.0,
+      "rating_class_weight": "balanced",
+      "C_feedback": 2.0,
+      "feedback_class_weight": "balanced",
+      "C_department": 8.0,
+      "C_issue": 8.0,
+      "sentiment_weight": 0.5,
+      "stem": false,
+      "issue_mode": "hybrid"
+    }
+  },
+  "config": {
+    "seed": 42,
+    "cv_rows": 12000,
+    "sample_path": "data/amazon/amazon_reviews_sample.csv",
+    "gold_path": "data/gold_amazon.jsonl",
+    "n_synthetic": 8000,
+    "max_reviews": null
+  },
+  "runtime_seconds": 1144.6
+}

@@ -202,6 +202,15 @@ def render_training_report(m: dict) -> str:
             ],
         )
     )
+    so = wl["stars_only_feedback"]
+    fr = g["feedback_type"]["report"]
+    add(
+        f"\nOn feedback type the stars alone (1–2 negative, 3 mixed, 4–5 positive) reach macro-F1 {so['macro_f1']:.3f} on this set, "
+        f"{'above' if so['macro_f1'] > g['feedback_type']['macro_f1'] else 'below'} the text model's {g['feedback_type']['macro_f1']:.3f}: "
+        "most reviews' stars match their tone. The text model's gain is on mixed reviews, which the stars cannot express "
+        f"(mixed recall {_pct(mix['mixed_recall'])} vs. {_pct(mix['stars_rule_mixed_recall'])}, Section 7.3); its weak spot is "
+        f"negative reviews, of which it finds {_pct(fr['negative']['recall'])} (the rest are called mixed).\n"
+    )
     add("\nBy sampling pool of the gold reviews:\n")
     add(
         _table(
@@ -235,9 +244,11 @@ def render_training_report(m: dict) -> str:
         add(_table(["Stars", "Gold", "Predicted", "Issues found", "Excerpt"],
                    [[e["stars"], e["gold"], e["predicted"], e["issues"] or "–", e["excerpt"].replace("|", "/")] for e in mix["errors"][:8]]))
     add(
-        "\nTypical failure modes: (1) a 4–5-star review whose only complaint is mild or implicit (\"wish it came in more colours\"), "
-        "predicted positive; (2) a 1–2-star review with a small compliment, predicted negative; (3) price or value remarks "
-        "(\"not worth the price\") that the issue taxonomy has no key for.\n"
+        f"\nThe model over-predicts *mixed* (precision {_pct(mix['mixed_precision'])}). The errors above fall into three groups: "
+        "(1) positive reviews that mention a problem that was solved, or give advice (\"go one size down\", \"I would suggest to dry clean\"), "
+        "read as mixed; (2) negative reviews that open with praise (\"great concept ... unfortunately it's not very usable\") or "
+        "carry 4 stars despite a negative text, also read as mixed; (3) mixed reviews whose complaint is mild, such as sizing, "
+        "read as positive.\n"
     )
 
     add("### 7.4 Hand-written evaluation sets\n")
@@ -269,6 +280,17 @@ def render_training_report(m: dict) -> str:
         ]
         add(_table(["Metric"] + [row["training data"] for row in comp], [[label] + [row.get(k) for row in comp] for k, label in keys]))
         add("\n![Training data comparison](figures/training_data_comparison.png)\n")
+        by = {row["training data"]: row for row in comp}
+        syn, ama = by.get("Synthetic only"), by.get("Amazon only (final)")
+        if syn and ama:
+            add(
+                f"Training on Amazon reviews is what makes the rating work on Amazon text (test MAE {ama['amazon_test rating_mae']:.2f} "
+                f"vs. {syn['amazon_test rating_mae']:.2f} stars when trained on synthetic reviews) and it is clearly better on feedback type "
+                f"and departments. The synthetic reviews, written around service complaints, transfer better to the short hand-written "
+                f"service reviews (primary department {syn['gold_holdout primary_acc']:.2f} vs. {ama['gold_holdout primary_acc']:.2f}). "
+                "The final model is trained on Amazon reviews only, the dataset of the project plan; adding the synthetic reviews is "
+                "an option when service complaints matter more than product reviews.\n"
+            )
 
     add("### 7.6 Component comparisons (hand-labelled sets)\n")
     add("**Issue extraction: rules vs. classifier vs. hybrid**\n")
@@ -277,6 +299,20 @@ def render_training_report(m: dict) -> str:
     add("\n**Departments: keyword lexicon vs. classifier vs. classifier + aspects**\n")
     add(_table(["Set", "Method", "Micro-F1", "Macro-F1", "Subset acc."],
                [[SET_NAMES.get(r["dataset"], r["dataset"]), r["method"], r["micro_f1"], r["macro_f1"], r["subset_accuracy"]] for r in m["comparisons"]["departments"]]))
+    ga = {r["method"]: r for r in m["comparisons"]["issues"] if r["dataset"] == "gold_amazon"}
+    gd = {r["method"]: r for r in m["comparisons"]["departments"] if r["dataset"] == "gold_holdout"}
+    if {"rules", "model", "hybrid"} <= set(ga):
+        add(
+            f"\nThe issue classifier alone is precise but finds few issues on Amazon reviews (recall {ga['model']['micro_recall']:.2f}): it "
+            "learned from labels the rules produced, so it mostly repeats them, and the hybrid adds only "
+            f"{ga['hybrid']['micro_f1'] - ga['rules']['micro_f1']:+.3f} micro-F1 over the rules.\n"
+        )
+    if {"keyword lexicon", "classifier + aspects"} <= set(gd):
+        add(
+            f"On the hand-written service reviews the plain keyword lexicon finds departments better than the classifier "
+            f"({gd['keyword lexicon']['micro_f1']:.3f} vs. {gd['classifier + aspects']['micro_f1']:.3f} micro-F1): service departments "
+            "are rare in Amazon product reviews, so the classifier learned little about them.\n"
+        )
     add("\n**Feedback type: classifier alone vs. with consistency rules**\n")
     add(_table(["Set", "Method", "Accuracy", "Macro-F1"],
                [[SET_NAMES.get(r["dataset"], r["dataset"]), r["method"], r["accuracy"], r["macro_f1"]] for r in m["comparisons"]["consistency"]]))
