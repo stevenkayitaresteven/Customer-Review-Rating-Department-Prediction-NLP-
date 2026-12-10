@@ -89,7 +89,7 @@ DEPARTMENT_COLUMNS = ["Department", "Probability", "Sentiment", "Issues", "Route
 
 # ---------------------------------------------------------------- model
 def load_model(path: str | Path = DEFAULT_MODEL, train_if_missing: bool = True, log: Callable = print) -> ReviewAnalyzer:
-    """Load the saved analyser, or train one on synthetic data if there is none.
+    """Load the saved analyser, or train one on the Amazon reviews if there is none.
 
     A model pickled by an incompatible scikit-learn version is retrained too,
     so the demo works on a fresh clone (``models/`` is not committed).
@@ -103,12 +103,14 @@ def load_model(path: str | Path = DEFAULT_MODEL, train_if_missing: bool = True, 
                 raise
             log(f"Could not load {path} ({type(exc).__name__}: {exc}); training a new model instead.")
     elif not train_if_missing:
-        raise FileNotFoundError(f"Model not found at {path}. Train one first: review-nlp train")
+        raise FileNotFoundError(f"Model not found at {path}. Train one first: python -m review_nlp train")
     else:
-        log(f"No trained model at {path}; training one on synthetic data (takes a few minutes) ...")
-    from .train import train_model
+        log(f"No trained model at {path}; training one on the Amazon reviews (downloads the sample if needed; takes a while) ...")
+    from .train_amazon import train_amazon
 
-    model = train_model(model_path=str(path))
+    # Keep the committed reports/ untouched: a model trained on demand writes its report next to it.
+    train_amazon(model_path=str(path), reports_dir=str(path.parent / "training_report"), compare_training_data=False)
+    model = ReviewAnalyzer.load(path)
     log(f"Saved the new model to {path}")
     return model
 
@@ -348,15 +350,20 @@ VIEW_KEYS = ("summary", "rating", "feedback", "issue_spans", "issues", "departme
 def model_card_markdown(metrics_path: str | Path = METRICS_PATH) -> str:
     """Short 'how it works / how good is it' note, using the committed report when present."""
     text = (
-        "**How it works.** Word and character TF-IDF n-grams plus lexicon sentiment features feed "
+        "**How it works.** Trained on Amazon customer reviews (Amazon Reviews 2023, 8 product "
+        "categories). Word and character TF-IDF n-grams plus lexicon sentiment features feed "
         "logistic-regression heads for the rating, feedback type and departments. Issues come from "
         "hand-written rules combined with a multi-label classifier, and a clause-level model decides "
         "which department each part of the review talks about."
     )
     try:
-        m = json.loads(Path(metrics_path).read_text())["gold_holdout"]
+        metrics = json.loads(Path(metrics_path).read_text())
+        if "gold_amazon" in metrics:
+            m, what = metrics["gold_amazon"], f"{metrics['gold_amazon']['n']} hand-labelled Amazon reviews kept out of training"
+        else:  # reports written by the synthetic prototype
+            m, what = metrics["gold_holdout"], f"{metrics['gold_holdout']['n']} hand-labelled reviews never used during development"
         text += (
-            "\n\n**How good is it?** On 50 hand-labelled reviews never used during development: "
+            f"\n\n**How good is it?** On {what}: "
             f"exact star {m['rating']['accuracy']:.0%}, within one star {m['rating']['within_one']:.0%}, "
             f"feedback type macro-F1 {m['feedback_type']['macro_f1']:.2f}, "
             f"routing department {m['primary_department']['accuracy']:.0%}, "
@@ -365,8 +372,8 @@ def model_card_markdown(metrics_path: str | Path = METRICS_PATH) -> str:
     except (OSError, KeyError, TypeError, ValueError):
         pass
     return text + (
-        " The model was trained on synthetic reviews, so expect mistakes on unusual wording "
-        "(see the README for the evaluation and known failure modes)."
+        " Department, issue and feedback labels for training were derived automatically from the text, "
+        "so expect mistakes on unusual wording (see reports/TRAINING_REPORT.md for the evaluation)."
     )
 
 

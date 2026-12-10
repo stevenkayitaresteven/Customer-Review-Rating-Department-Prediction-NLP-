@@ -1,14 +1,17 @@
 """Text preprocessing: normalisation, contractions, tokenisation, negation
 marking, stop-word removal and clause splitting.
 
-Everything here is dependency-free (only ``re`` and ``unicodedata``) so the
-same code runs at training and at inference time.
+Everything here except the optional stemmer is dependency-free (``re``,
+``html`` and ``unicodedata``) so the same code runs at training and at
+inference time. Stemming (Snowball, via NLTK) is opt-in: ``stem=True``.
 """
 
 from __future__ import annotations
 
+import html
 import re
 import unicodedata
+from functools import lru_cache
 from typing import Iterable
 
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -84,6 +87,27 @@ _EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 _NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
 _TOKEN_RE = re.compile(r"[a-z]+(?:'[a-z]+)?|[!?.,;:]")
 _WS_RE = re.compile(r"\s+")
+_BREAK_TAG_RE = re.compile(r"<\s*(?:br|/p|p|/div|div|li)\b[^>]*>", re.IGNORECASE)
+_TAG_RE = re.compile(r"<[^>]{1,200}>")
+_SPACES_RE = re.compile(r"[ \t\r\f\v]+")
+
+
+def clean_markup(text: str) -> str:
+    """Remove HTML markup and entities (common in scraped reviews).
+
+    Line-break tags become newlines so sentence splitting still works.
+
+    >>> clean_markup("Great fit.<br /><br />Shipping took &amp; took.")
+    'Great fit.\\nShipping took & took.'
+    """
+    if not isinstance(text, str):
+        text = "" if text is None else str(text)
+    text = _BREAK_TAG_RE.sub("\n", text)
+    text = _TAG_RE.sub(" ", text)
+    text = html.unescape(text)
+    text = _SPACES_RE.sub(" ", text)
+    text = re.sub(r"\s*\n\s*", "\n", text)
+    return re.sub(r"\n{2,}", "\n", text).strip()
 
 
 # ---------------------------------------------------------------------------
@@ -99,6 +123,8 @@ def normalize(text: str) -> str:
     """
     if not isinstance(text, str):
         text = "" if text is None else str(text)
+    if "<" in text or "&" in text:
+        text = clean_markup(text)
     text = unicodedata.normalize("NFKC", text)
     text = text.replace("’", "'").replace("‘", "'").replace("`", "'")
     text = text.lower()
@@ -156,29 +182,58 @@ def mark_negation(tokens: Iterable[str], window: int = 3) -> list[str]:
     return out
 
 
-def preprocess(text: str, *, remove_stopwords: bool = True, negation: bool = True) -> str:
-    """Full cleaning pipeline used in front of the TF-IDF vectorisers."""
+@lru_cache(maxsize=1)
+def _stemmer():
+    try:
+        from nltk.stem.snowball import SnowballStemmer
+    except ImportError as exc:  # pragma: no cover - depends on the environment
+        raise ImportError("stem=True needs NLTK: pip install nltk") from exc
+    return SnowballStemmer("english")
+
+
+@lru_cache(maxsize=200_000)
+def stem_token(token: str) -> str:
+    """Snowball stem, keeping a negation prefix: ``not_delivered`` -> ``not_deliv``.
+
+    >>> stem_token("refunds"), stem_token("not_arriving")
+    ('refund', 'not_arriv')
+    """
+    if token.startswith("not_"):
+        return "not_" + _stemmer().stem(token[4:])
+    return _stemmer().stem(token)
+
+
+def preprocess(text: str, *, remove_stopwords: bool = True, negation: bool = True, stem: bool = False) -> str:
+    """Full cleaning pipeline used in front of the TF-IDF vectorisers.
+
+    Normalise -> expand contractions -> tokenise -> mark negation -> drop
+    punctuation and stop words -> (optionally) stem.
+    """
     tokens = tokenize(expand_contractions(normalize(text)))
     if negation:
         tokens = mark_negation(tokens)
     tokens = [t for t in tokens if t not in _SCOPE_PUNCT]
     if remove_stopwords:
         tokens = [t for t in tokens if t not in STOPWORDS]
+    if stem:
+        tokens = [stem_token(t) for t in tokens]
     return " ".join(tokens)
 
 
 class TextPreprocessor(BaseEstimator, TransformerMixin):
     """scikit-learn wrapper around :func:`preprocess`."""
 
-    def __init__(self, remove_stopwords: bool = True, negation: bool = True):
+    def __init__(self, remove_stopwords: bool = True, negation: bool = True, stem: bool = False):
         self.remove_stopwords = remove_stopwords
         self.negation = negation
+        self.stem = stem
 
     def fit(self, X, y=None):  # noqa: N803 - sklearn naming
         return self
 
     def transform(self, X):  # noqa: N803 - sklearn naming
-        return [preprocess(x, remove_stopwords=self.remove_stopwords, negation=self.negation) for x in X]
+        stem = getattr(self, "stem", False)  # models pickled before the option existed
+        return [preprocess(x, remove_stopwords=self.remove_stopwords, negation=self.negation, stem=stem) for x in X]
 
 
 # ---------------------------------------------------------------------------

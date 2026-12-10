@@ -83,11 +83,13 @@ class SentimentFeatures(BaseEstimator, TransformerMixin):
         return np.asarray([f"sent__{n}" for n in SENTIMENT_FEATURE_NAMES], dtype=object)
 
 
-def word_tfidf(max_features: int = 30000, ngram_range: tuple[int, int] = (1, 2), min_df: int = 2) -> Pipeline:
-    """Word n-gram TF-IDF over preprocessed (negation-marked) text."""
+def word_tfidf(
+    max_features: int = 30000, ngram_range: tuple[int, int] = (1, 2), min_df: int = 2, stem: bool = False
+) -> Pipeline:
+    """Word n-gram TF-IDF over preprocessed (negation-marked, optionally stemmed) text."""
     return Pipeline(
         [
-            ("clean", TextPreprocessor()),
+            ("clean", TextPreprocessor(stem=stem)),
             (
                 "tfidf",
                 TfidfVectorizer(
@@ -123,9 +125,11 @@ def char_tfidf(max_features: int = 40000, ngram_range: tuple[int, int] = (2, 5),
     )
 
 
-def build_features(*, use_chars: bool = True, use_sentiment: bool = True, sentiment_weight: float = 1.0) -> FeatureUnion:
+def build_features(
+    *, use_chars: bool = True, use_sentiment: bool = True, sentiment_weight: float = 1.0, stem: bool = False
+) -> FeatureUnion:
     """Assemble the feature extractor used by the classifiers."""
-    parts: list[tuple[str, object]] = [("word", word_tfidf())]
+    parts: list[tuple[str, object]] = [("word", word_tfidf(stem=stem))]
     weights = {"word": 1.0}
     if use_chars:
         parts.append(("char", char_tfidf()))

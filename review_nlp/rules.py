@@ -112,6 +112,66 @@ RULES: list[Rule] = [
         r"\bdoes\s+not\s+(match|look\s+like)\s+(the\s+)?(description|pictures?|photos?|listing|images?)\b",
         negation_ok=True,
     ),
+    # ------------------------------------------- Product: everyday review phrasing
+    # Added after reading low-star Amazon reviews from the training pool that
+    # the rules above missed (never the hand-labelled evaluation reviews).
+    *_rules(
+        "poor_quality",
+        r"\bpiece\s+of\s+(junk|garbage|crap|trash|sh\w+)\b",
+        r"\b(total|complete|absolute|cheap|pure|utter|overpriced)\s+(junk|garbage|crap|trash|rubbish)\b",
+        r"\b(is|was|are|were)\s+(\w+\s+)?(junk|garbage|crap|rubbish)\b",
+        r"\bwhat\s+(a\s+)?(junk|garbage|crap|piece\s+of\s+junk)\b",
+        r"\b(poorly|badly|cheaply)\s+(constructed|designed|stitched|sewn|manufactured|put\s+together)\b",
+        r"\b(horribly|incredibly|extremely|really|very|super)\s+cheap(ly)?\s+(made|built|quality|plastic|material)\b",
+        r"\bhorribly\s+cheap\b",
+        r"\bcheap\s+(junk|plastic|materials?|knock-?offs?|imitation)\b",
+        r"\b(items|products|things|toys|pieces)\s+(are|were)\s+(\w+\s+)?cheap\b",
+        r"\b(poor|bad|low|terrible|awful|horrible)\s+(picture|sound|print|audio|video|image|build|print)\s+quality\b",
+        r"\bonly\s+(lasted|made\s+it|held\s+up)\b",
+        r"\b(lasted|last)\s+(only\s+)?(a|one|two|a\s+few|a\s+couple(\s+of)?)\s+(days?|weeks?|months?|uses?|washes)\b",
+    ),
+    *_rules(
+        "poor_quality",
+        r"\bquality\s+(is|was|are|were)\s+not\s+(good|great|very\s+good|that\s+good|there)\b",
+        r"\bnot\s+(as\s+)?(great|good)\s+(in|of)\s+quality\b",
+        r"\b(did|does|do|will|would)\s+not\s+(last|hold\s+up)\b",
+        negation_ok=True,
+    ),
+    *_rules(
+        "defective_product",
+        r"\bonly\s+worked\s+(once|twice|a\s+few\s+times|for\s+(a|one|two|num|a\s+few)\s+\w+)\b",
+        r"\b(stopped|quit)\s+(\w+\s+)?working\b",
+        r"\b(arrived|came)\s+(dead|not\s+working)\b",
+        r"\b(never|not)\s+activated\b",
+        r"\bno\s+balance\b",
+        exclude=r"\b(app|website|site|login|password|account|email|link)\b",
+    ),
+    *_rules(
+        "defective_product",
+        r"\b(does|did|do|would|will|could)\s+not\s+(stick|stay\s+(on|put|in\s+place|closed)|read|recognize|detect|respond|spin|heat\s+up|cool|hold)\b",
+        negation_ok=True,
+        exclude=_NOT_A_PRODUCT,
+    ),
+    *_rules(
+        "not_as_described",
+        r"\b(misrepresented|misleading|mislabeled|mislabelled)\b",
+        r"\b(knock-?off|counterfeit)\b",
+        r"\b(is|was|are|were|it\s+is|it\s+was)\s+(a\s+)?fake\b",
+        r"\bsupposed\s+to\s+(be|have|come\s+with|include|contain)\b",
+    ),
+    *_rules(
+        "not_as_described",
+        r"\bnot\s+(genuine|authentic|the\s+real\s+(one|thing|box|product))\b",
+        r"\bnot\s+what\s+(i|we)\s+(expected|ordered|was\s+expecting)\b",
+        negation_ok=True,
+    ),
+    *_rules(
+        "app_crash",
+        r"\b(just|keeps|kept|it)\s+(crashes|crashing|freezes|freezing)\b",
+        r"\b(would|does|did|will)\s+not\s+(even\s+)?(load|open|launch)\b",
+        r"\b(video|stream|streaming|picture|sound)\s+(\w+\s+)?(lagged|lags|lagging|buffer\w*|skipped|skips)\b",
+        negation_ok=True,
+    ),
     # ----------------------------------------------------------------- Delivery
     *_rules(
         "late_delivery",

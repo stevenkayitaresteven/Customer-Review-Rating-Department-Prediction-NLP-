@@ -39,38 +39,15 @@ Aspects (clause-level):
 The five stars hide two complaints. The text shows that Delivery should act first, with Customer
 Service close behind, and the Product team gets praise.
 
-## Interactive demo
+## Web app: type a review, store the analysis in MySQL
 
-Type a review and see the four predictions update as you type: the rating from the text, the
-feedback type, the department to route it to and the issues raised, with the words behind each issue
-highlighted.
+A small web app does the four predictions for a review you type and **saves every analysis in a MySQL
+database**: the frontend is a plain HTML/JS page (`frontend/`), the backend a FastAPI service
+(`backend/`) that loads the trained model and writes to MySQL with SQLAlchemy.
 
-![Web demo analysing the review "The product is excellent, but delivery was late and customer service took a long time to respond" with 5 stars given: 3/5 from the text, mixed feedback, routed to Delivery, issues Slow response and Late delivery, and a star/text mismatch warning](docs/demo.png)
+![Web app: a review with 5 stars analysed as 2/5 from the text, mixed feedback, routed to Delivery, issues Late delivery and Slow response, saved to MySQL, and the table of saved reviews below](docs/web_app.png)
 
-```bash
-pip install -r requirements.txt
-```
-
-```bash
-python -m review_nlp demo
-```
-
-Then open http://127.0.0.1:7860. `python app.py` does the same. If there is no trained model in
-`models/` yet, the demo trains one first, which takes a few minutes. Options:
-
-- `--model PATH` loads a different saved model.
-- `--port 8080` and `--host 0.0.0.0` change where it listens.
-- `--share` also prints a temporary public `gradio.live` link you can send to someone.
-
-Under the input box you can also set the stars the customer gave, which turns on the star/text mismatch
-warning, and pick one of the example reviews. Two collapsible panels show the clause-by-clause reading
-(department and sentiment of each part of the review) and the raw JSON from `ReviewAnalyzer.analyze`.
-The demo is built with [Gradio](https://www.gradio.app/), and `app.py` also works as the entry point of a
-Hugging Face Space.
-
----
-
-## Quick start
+### 1. Install
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -80,11 +57,79 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Train the model. This generates 8,000 labelled reviews, trains, evaluates and writes `reports/REPORT.md`. It takes a few minutes on a laptop CPU; add `--no-ablation` to skip the slowest part.
+### 2. Train the model on the Amazon reviews
+
+This downloads the Amazon review sample on first use (about 440,000 reviews are streamed from the
+public Amazon Reviews 2023 files; 40,000 are kept), derives the training labels, tunes and trains the
+model and writes [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md). It takes roughly half an
+hour on a 4-core laptop; `--no-compare` skips the slowest optional experiment.
 
 ```bash
 python -m review_nlp train
 ```
+
+### 3. Point the backend at your MySQL database
+
+Put the connection details in a file of your own. Copy the template and fill in your values:
+
+```bash
+cp db_credentials.example.env db_credentials.env
+```
+
+```text
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=your_mysql_user
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_DATABASE=review_nlp
+```
+
+`db_credentials.env` and every other `*.env` file are git-ignored, so the password is never committed.
+The file can also be JSON (`{"host": ..., "user": ...}`, optionally nested under a key such as
+`"mysql"`) or INI (`[mysql]` section, the format of `~/.my.cnf`), and common key spellings are accepted
+(`DB_HOST`, `host`, `DB_USER`, `username`, `DB_PASSWORD`, `DB_NAME`, ...). A single SQLAlchemy URL in
+`DATABASE_URL` works too.
+
+### 4. Start the backend
+
+```bash
+python -m backend --db-config db_credentials.env
+```
+
+Then open http://127.0.0.1:8000. Without `--db-config` the backend reads the file named in the
+`REVIEW_DB_CONFIG` environment variable, then `db_credentials.env`. It creates the database (if the user
+may) and the tables on start-up; `--no-create-database` turns that off. `--model`, `--host` and
+`--port` work as usual. The tables are described in [`sql/schema.sql`](sql/schema.sql):
+
+| Table | One row per | Main columns |
+|---|---|---|
+| `review_analyses` | analysed review | review text, stars given, predicted and expected rating, star/text discrepancy, feedback type, sentiment, primary department, departments, issues, model version, full analysis (JSON), time |
+| `review_departments` | department of a review | department, probability, sentiment, primary flag |
+| `review_issues` | issue of a review | issue, department, confidence, how it was found, evidence |
+
+API (interactive docs at `/docs`):
+
+| Method and path | What it does |
+|---|---|
+| `POST /api/reviews` with `{"text": "...", "stars": 5}` | analyses the review, stores it, returns the analysis and its id (`stars` is optional) |
+| `GET /api/reviews?limit=20&offset=0` | the latest stored reviews |
+| `GET /api/reviews/{id}` | one stored review with its full analysis |
+| `GET /api/stats` | number of reviews, average predicted rating, counts by feedback type and primary department, top issues |
+| `GET /api/health` | model and database status |
+
+## Gradio demo (no database)
+
+The earlier interactive demo still works and updates as you type:
+
+```bash
+python -m review_nlp demo
+```
+
+Then open http://127.0.0.1:7860 (`python app.py` does the same; `--share` prints a temporary public link).
+
+---
+
+## Command line and Python
 
 Analyse one review:
 
@@ -104,12 +149,6 @@ Analyse a CSV or JSONL file. The `--text-column` and `--stars-column` flags are 
 python -m review_nlp batch --input my_reviews.csv --text-column review --stars-column stars --output predictions.csv
 ```
 
-Score a trained model on any labelled file:
-
-```bash
-python -m review_nlp evaluate --data data/gold_holdout.jsonl
-```
-
 From Python:
 
 ```python
@@ -118,10 +157,9 @@ from review_nlp import ReviewAnalyzer
 model = ReviewAnalyzer.load("models/review_analyzer.joblib")
 result = model.analyze("Great blender, but it took three weeks to arrive.", stars_given=5)
 result["rating"]["predicted"], result["primary_department"], [i["label"] for i in result["issues"]]
-# (3, 'Delivery', ['Late delivery'])
 ```
 
-`pip install -e .` also installs a `review-nlp` command that works like `python -m review_nlp`.
+`pip install -e ".[backend,demo]"` also installs a `review-nlp` command that works like `python -m review_nlp`.
 
 ---
 
@@ -167,31 +205,38 @@ To change the taxonomy, edit `review_nlp/taxonomy.py`, then the matching rules a
 
 ## Data
 
-Public review datasets (Amazon, Yelp, ...) have a star rating but **no department or issue labels**, so
-there is nothing to train or score objectives 2-4 against. This project therefore uses three data sources.
+**Training data: Amazon customer reviews**, the dataset chosen in the progress report. The original AWS
+release (*Amazon Customer Reviews Dataset*) is no longer distributed, so the project uses its successor,
+[Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) from the McAuley Lab (UC San Diego), with
+the same content: review text plus the customer's 1–5 stars. `python -m review_nlp download-amazon`
+(run automatically by `train`) streams the first 60,000 reviews of 8 categories (Appliances, Cell
+Phones & Accessories, Clothing/Shoes/Jewelry, Electronics, Gift Cards, Home & Kitchen, Software,
+Subscription Boxes), cleans them (markup removed; empty, invalid and duplicate reviews dropped, as
+planned in the progress report) and keeps 5,000 per category. The reviews are not committed; only their
+ids are (`data/gold_amazon.jsonl`).
 
-1. **Synthetic training data** (`review_nlp/data/generator.py`). Reviews are composed from about 250
-   clause templates. Each clause is about one department and carries a known polarity, strength and
-   issue, so every review gets ground truth for all four tasks plus clause-level annotations for the
-   aspect model. To stop the models from memorising strings, the generator adds:
-   - typos and lower-casing;
-   - filler sentences, and openers and closers that are only sometimes present;
-   - shuffled complaint order;
-   - negated phrases ("delivery was not late at all", "no hidden fees");
-   - soft complaints ("my only gripe is ...");
-   - product-aware templates (no "the dress overheats");
-   - ±1 rating noise;
-   - a separate `stars_given` that disagrees with the text 10% of the time.
-2. **`data/gold_dev.jsonl`**: 64 hand-written, hand-labelled reviews in wording that is not in the
-   templates. I used them for error analysis while developing the rules and lexicon, so their scores
-   are optimistic.
-3. **`data/gold_holdout.jsonl`**: 50 more hand-written reviews, written *after* development and scored
-   once. No model or rule was tuned on them. **These are the numbers to quote.**
+Amazon reviews have stars but **no department, issue or feedback-type labels**, so:
 
-### Using your own data
+- **Rating** is learned from the customer's stars: the model reads only the text, and the stars are the
+  target.
+- **Departments, issues, feedback type and primary department** are derived from the review by labelling
+  functions (`review_nlp/data/weak_labels.py`): the issue rules, service vocabulary per department, and
+  the stars checked against clause-level sentiment for the feedback type. The models then learn from these
+  derived labels.
+- **`data/gold_amazon.jsonl`**: 160 Amazon reviews held out before training and **labelled by hand for
+  all four tasks** (60 random, 60 that mention a service department, 40 complaints), to measure how far
+  the derived labels and the models can be trusted. The labels were written by the AI assistant that
+  built the system, with one annotator only; a second human annotator would make them stronger.
+- **`data/gold_dev.jsonl`, `data/gold_holdout.jsonl`**: 114 short hand-written service reviews from the
+  first prototype, still reported as a transfer test.
+- **Synthetic reviews** (`review_nlp/data/generator.py`): the first prototype was trained on generated
+  reviews. They remain in the training report as a comparison (`python -m review_nlp train-synthetic`
+  retrains that prototype).
 
-`python -m review_nlp train --data my_labelled.csv` trains on any CSV or JSONL with a `text` column and
-whichever of these labels you have:
+### Using your own labelled data
+
+`python -m review_nlp train-synthetic --data my_labelled.csv` trains on any CSV or JSONL with a `text`
+column and whichever of these labels you have:
 
 | column | example |
 |---|---|
@@ -202,50 +247,15 @@ whichever of these labels you have:
 | `primary_department` | `Delivery` |
 | `issues` | `late_delivery\|slow_response` |
 
-Heads without labels degrade gracefully. If you only have text and star ratings, put the stars in the
-`rating` column and the rating head trains on them. Departments then fall back to the keyword lexicon plus issue departments, and issues come from the
-rule engine. The aspect model falls back to keywords when the data has no clause annotations.
-
 ---
 
 ## Results
 
-Full report: [`reports/REPORT.md`](reports/REPORT.md) (confusion matrices and per-class F1 plots in
-[`reports/figures/`](reports/figures/)). Reproduce with `python -m review_nlp train` (seed 42).
+Full report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
+cross-validation curves and per-class plots in [`reports/figures/`](reports/figures/) and every number in
+`reports/metrics.json`. Reproduce with `python -m review_nlp train` (seed 42).
 
-| set | n | rating acc | rating ±1 | rating MAE | QWK | feedback macro-F1 | dept micro-F1 | primary dept acc | issue micro-F1 |
-|---|---|---|---|---|---|---|---|---|---|
-| synthetic test | 1600 | 0.846 | 0.989 | 0.168 | 0.952 | 0.988 | 0.997 | 0.858 | 0.972 |
-| gold dev (used for error analysis) | 64 | 0.625 | 0.984 | 0.391 | 0.902 | 0.922 | 0.918 | 0.891 | 0.955 |
-| **gold holdout (untouched)** | 50 | **0.560** | **0.960** | **0.520** | **0.803** | **0.875** | **0.832** | **0.780** | **0.642** |
-
-What the numbers say:
-
-- **Rating.** An exact star is hard: even humans disagree about whether a complaint is a 1 or a 2. On
-  the holdout, 96% of predictions are within one star.
-- **Text vs. stars.** Mapping stars to feedback type (1-2 negative, 3 mixed, 4-5 positive) cannot
-  express "great product, terrible delivery". The text model beats that mapping on every set, including
-  the holdout, where the holdout's stars are exactly correct.
-- **Synthetic vs. hand-written.** The gap between them is the cost of training on templates. The
-  ablation in the report makes this visible. On the synthetic test set, TF-IDF n-grams win (rating
-  accuracy 0.84 vs 0.64 for sentiment features alone). On the holdout set the **16 lexicon sentiment
-  features alone generalise best** for rating (0.70 vs 0.54), because n-grams learn template wording.
-  With real labelled reviews this gap should close. Until then, the sentiment features are what keep
-  the model honest.
-- **Issue extraction.** The rules are precise but brittle: 0.95 F1 on the dev set they were written
-  against, 0.41 on the holdout. The statistical model generalises better (0.61). The **hybrid** is the
-  best on both hand-written sets (0.64 on holdout), so it is the default. On the synthetic test set the
-  model alone is slightly better (0.985 vs 0.972).
-- **Consistency rules.** These are the feedback-type constraints described above. They help on the dev
-  set (+0.04 F1) and cost one review on the holdout set. I report this rather than re-tune on holdout.
-
-Typical failure modes on the holdout set:
-
-- Complaints with no negative words: "got three different answers from three different agents"
-  is predicted 4 stars.
-- Positive stories that contain complaint vocabulary: "the courier ... even **waited** while I checked
-  it. Top service." is predicted 1 star.
-- Issue paraphrases outside the rule set and templates.
+_The results table is added once the Amazon training run finishes._
 
 ---
 
@@ -253,54 +263,63 @@ Typical failure modes on the holdout set:
 
 ```text
 review_nlp/
-  taxonomy.py        departments, issues, department keywords
-  preprocessing.py   normalisation, contractions, negation marking, clause splitting
-  sentiment.py       VADER-style lexicon sentiment analyser (domain lexicon)
-  features.py        TF-IDF pipelines + dense sentiment features
-  rules.py           negation-aware issue rules + keyword department detection
-  models.py          ReviewAnalyzer: shared features, task heads, aspects, primary department
-  evaluation.py      metrics (accuracy, macro-F1, MAE, QWK, multi-label P/R/F1) and plots
-  experiments.py     evaluation runner, star baselines, rules-vs-model, ablation
-  train.py           end-to-end training + Markdown report
-  cli.py             `python -m review_nlp {generate,train,evaluate,predict,batch,demo}`
-  demo.py            Gradio web demo (type a review, see the analysis)
-  data/generator.py  synthetic labelled review generator
-  data/io.py         CSV/JSONL loading with list-valued label columns
+  taxonomy.py         departments, issues, department keywords
+  preprocessing.py    cleaning, contractions, negation marking, stemming, clause splitting
+  sentiment.py        VADER-style lexicon sentiment analyser (domain lexicon)
+  features.py         TF-IDF pipelines + dense sentiment features
+  rules.py            negation-aware issue rules + keyword department detection
+  models.py           ReviewAnalyzer: shared features, task heads, aspects, primary department
+  evaluation.py       metrics (accuracy, macro-F1, MAE, QWK, multi-label P/R/F1) and plots
+  experiments.py      evaluation runner, star baselines, rules-vs-model comparisons
+  train_amazon.py     Amazon pipeline: labels, baselines, CV tuning, training, evaluation, report
+  report.py           writes reports/TRAINING_REPORT.md from the metrics
+  train.py            first prototype: training on synthetic reviews
+  cli.py              `python -m review_nlp {download-amazon,train,train-synthetic,evaluate,predict,batch,demo,generate}`
+  demo.py             Gradio demo
+  data/amazon.py      Amazon Reviews 2023 download, cleaning, loading, gold-set join
+  data/weak_labels.py labelling functions for departments, issues, feedback type
+  data/generator.py   synthetic labelled review generator
+backend/
+  config.py           reads the MySQL credentials file (.env / JSON / INI)
+  db.py               SQLAlchemy tables and the ReviewStore
+  app.py              FastAPI app: analyse + store, list, stats, health; serves the frontend
+frontend/             index.html, style.css, app.js (no build step)
+sql/schema.sql        MySQL schema, for reference (the backend creates it)
 data/
-  gold_dev.jsonl       64 hand-labelled reviews (development)
-  gold_holdout.jsonl   50 hand-labelled reviews (final, untouched)
-reports/             REPORT.md, metrics.json, per-set predictions, figures
-docs/demo.png        screenshot of the web demo
-app.py               web demo launcher (`python app.py`, Hugging Face Spaces entry point)
-tests/               pytest suite (unit, model, CLI, demo and doctests)
+  gold_amazon.jsonl   160 hand-labelled Amazon reviews (ids and labels only)
+  gold_dev.jsonl, gold_holdout.jsonl   hand-written service reviews from the prototype
+reports/              TRAINING_REPORT.md, metrics.json, predictions, figures
+docs/                 screenshots and the final project report (PDF)
+tests/                pytest suite
 ```
 
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest
+python -m pytest
 ```
 
-The suite covers every issue rule plus negated and out-of-scope cases, the sentiment rules, the
-generator's label consistency, the spec example end to end, save/load, batch vs. single prediction, the
-CLI, the demo's view logic, and the module doctests.
+The suite covers every issue rule plus negated and out-of-scope cases, the sentiment rules, Amazon
+cleaning and loading, the labelling functions, the committed gold labels, the generator's label
+consistency, the spec example end to end, save/load, batch vs. single prediction, the CLI, the demo's
+view logic, the credentials-file parser, the database store and the API (on an in-memory SQLite
+database, so no MySQL server is needed), and the module doctests.
 
 ## Limitations and next steps
 
-- **Real labelled data** is the biggest lever. Label a few hundred real reviews with departments and
-  issues (the generator's taxonomy and the rule engine make good pre-annotations). Then retrain with
-  `--data`.
+- **Derived labels.** Department, issue and feedback labels for training come from labelling functions,
+  so the models inherit their blind spots (they miss many issues). Hand-labelling a few hundred more
+  Amazon reviews and training on them directly is the biggest lever.
+- **Few service reviews.** Amazon product reviews rarely talk about customer service, returns or the
+  website, so those departments have little real training data.
 - **Transformers.** Fine-tune a pretrained encoder such as DistilBERT or DeBERTa with PyTorch and Hugging
-  Face as a multi-task model: a rating head, a feedback head and two multi-label sigmoid heads. Do it
-  first on the synthetic data, then on real data, and compare against these baselines using the same
-  `evaluate` command. Contextual embeddings should fix most failures that the bag-of-words models and the
-  lexicon miss, such as negated complaints, sarcasm and complaints without sentiment words.
+  Face as a multi-task model (rating head, feedback head, two multi-label sigmoid heads) and compare it
+  with these baselines on the same hand-labelled set. Contextual embeddings should help with negated
+  complaints, sarcasm and complaints without sentiment words.
+- **Ordinal regression.** Treat rating as ordinal rather than nominal (cumulative-link models or CORAL),
+  so 1-vs-5 errors cost more than 4-vs-5.
 - **Aspect-based sentiment.** Replace the clause splitter and clause classifier with a span-extraction
   ABSA model, so that one clause can carry several aspects.
-- **Ordinal regression.** Treat rating as ordinal rather than nominal, for example with cumulative-link
-  models or CORAL. This penalises 1-vs-5 errors more than 4-vs-5.
-- **Calibration and thresholds.** Calibrate the multi-label heads and tune per-class thresholds on real
-  validation data.
 - **Multilingual support.** Every component is currently English-only.
 
 ## License

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Review Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Customer Review Analyzer</h1>
+    <p>Type a customer review. The model trained on Amazon reviews predicts the rating, the responsible department,
+      the feedback type and the issues raised, and every analysis is saved to the MySQL database.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="write-title">
+      <h2 id="write-title">Write a review</h2>
+      <form id="review-form">
+        <label for="review-text" class="sr-only">Review text</label>
+        <textarea id="review-text" rows="5" maxlength="5000" required
+          placeholder="e.g. The product is excellent, but delivery was late and customer service took a long time to respond."></textarea>
+        <div class="form-row">
+          <label for="stars">Stars the customer gave <span class="muted">(optional)</span></label>
+          <select id="stars">
+            <option value="">not given</option>
+            <option value="1">1 ★</option>
+            <option value="2">2 ★★</option>
+            <option value="3">3 ★★★</option>
+            <option value="4">4 ★★★★</option>
+            <option value="5">5 ★★★★★</option>
+          </select>
+          <button type="submit" id="analyze-btn">Analyze &amp; save</button>
+        </div>
+        <div class="examples" aria-label="Example reviews">
+          <span class="muted">Examples:</span>
+          <button type="button" class="chip" data-stars="3">The product is excellent, but delivery was late and customer service took a long time to respond.</button>
+          <button type="button" class="chip" data-stars="5">Stopped working after two weeks. Customer support never replied to my emails.</button>
+          <button type="button" class="chip" data-stars="">Great quality blender and a fair price. Arrived a day early, very happy!</button>
+          <button type="button" class="chip" data-stars="1">I was charged twice for my order and I am still waiting for the refund.</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="panel hidden" aria-labelledby="result-title">
+      <h2 id="result-title">Model output</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Predicted rating</h3>
+          <div id="rating-stars" class="stars"></div>
+          <p id="rating-detail" class="muted"></p>
+          <p id="rating-note" class="warn hidden"></p>
+        </article>
+        <article class="card">
+          <h3>Feedback type</h3>
+          <div id="feedback-badge" class="badge"></div>
+          <div id="feedback-bars" class="bars"></div>
+        </article>
+        <article class="card">
+          <h3>Department</h3>
+          <p class="primary"><span class="muted">Primary:</span> <strong id="primary-dept"></strong></p>
+          <ul id="dept-list" class="plain"></ul>
+        </article>
+        <article class="card">
+          <h3>Issues</h3>
+          <ul id="issue-list" class="plain"></ul>
+        </article>
+      </div>
+      <p id="saved-note" class="saved"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="db-title">
+      <div class="panel-head">
+        <h2 id="db-title">Saved in MySQL</h2>
+        <button type="button" id="refresh-btn" class="secondary">Refresh</button>
+      </div>
+      <div id="stats" class="stats"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Saved (UTC)</th><th>Review</th><th>Stars</th><th>Predicted</th><th>Feedback</th><th>Primary department</th><th>Issues</th></tr>
+          </thead>
+          <tbody id="recent-rows"><tr><td colspan="8" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">API docs: <a href="/docs">/docs</a> · Health: <a href="/api/health">/api/health</a></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

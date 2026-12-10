@@ -17,3 +17,12 @@ predictions.csv
 .idea/
 .vscode/
 .DS_Store
+
+# Amazon review sample (public dataset, re-downloadable: `python -m review_nlp download-amazon`)
+data/amazon/
+
+# Database credentials: never commit them (the example file is fine)
+db_credentials.env
+*.env
+!db_credentials.example.env
+.env

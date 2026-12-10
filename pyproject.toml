@@ -16,18 +16,20 @@ dependencies = [
     "scikit-learn>=1.3",
     "joblib>=1.3",
     "matplotlib>=3.7",
+    "nltk>=3.8",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "httpx>=0.27"]
 demo = ["gradio>=6.0"]
+backend = ["fastapi>=0.110", "uvicorn>=0.29", "sqlalchemy>=2.0", "pymysql>=1.1", "cryptography>=42"]
 
 [project.scripts]
 review-nlp = "review_nlp.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["review_nlp*"]
+include = ["review_nlp*", "backend*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "review_nlp"]
-addopts = "--doctest-modules --ignore=review_nlp/__main__.py"
+testpaths = ["tests", "review_nlp", "backend"]
+addopts = "--doctest-modules --ignore=review_nlp/__main__.py --ignore=backend/__main__.py"

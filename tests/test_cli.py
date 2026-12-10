@@ -34,3 +34,15 @@ def test_generate(tmp_path, capsys):
     out = tmp_path / "syn.csv"
     main(["generate", "--n", "25", "--out", str(out)])
     assert len(pd.read_csv(out)) == 25
+
+
+def test_train_commands_parse():
+    from review_nlp.cli import build_parser, cmd_train, cmd_train_synthetic
+
+    args = build_parser().parse_args(["train", "--max-reviews", "500", "--no-compare"])
+    assert args.func is cmd_train and args.max_reviews == 500 and args.no_compare
+    assert args.sample.endswith("amazon_reviews_sample.csv") and args.gold.endswith("gold_amazon.jsonl")
+    args = build_parser().parse_args(["train-synthetic", "--no-ablation"])
+    assert args.func is cmd_train_synthetic and args.no_ablation
+    args = build_parser().parse_args(["download-amazon", "--categories", "Gift_Cards", "--per-category", "10"])
+    assert args.categories == ["Gift_Cards"] and args.per_category == 10
