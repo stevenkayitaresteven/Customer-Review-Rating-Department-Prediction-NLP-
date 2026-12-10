@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Trained models and generated data are reproducible: `python -m review_nlp train`
+models/
+data/synthetic_reviews.csv
+predictions.csv
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
