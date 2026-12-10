@@ -92,6 +92,14 @@ GRANT ALL PRIVILEGES ON review_nlp.* TO 'review_app'@'localhost';
 EXIT;
 ```
 
+If `sudo mysql` answers `ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password:
+NO)`, your MySQL root account has a password. Log in with `mysql -u root -p` and that password or, on
+Ubuntu and Debian, with the system's maintenance account, which needs no MySQL password:
+
+```bash
+sudo mysql --defaults-file=/etc/mysql/debian.cnf
+```
+
 If MySQL answers that the password does not satisfy the policy, choose a longer one with upper- and
 lower-case letters, digits and a symbol.
 
