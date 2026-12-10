@@ -254,6 +254,7 @@ column and whichever of these labels you have:
 ## Results
 
 Final project report (PDF, 12 pages): [`docs/Final_Project_Report.pdf`](docs/Final_Project_Report.pdf).
+Presentation (PowerPoint, 7 slides, with speaker notes): [`docs/Project_Presentation.pptx`](docs/Project_Presentation.pptx).
 Training report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
 cross-validation curves and per-class plots in [`reports/figures/`](reports/figures/) and every number in
 `reports/metrics.json`. Reproduce with `python -m review_nlp train` (seed 42).
@@ -322,7 +323,7 @@ data/
   gold_amazon.jsonl   160 hand-labelled Amazon reviews (ids and labels only)
   gold_dev.jsonl, gold_holdout.jsonl   hand-written service reviews from the prototype
 reports/              TRAINING_REPORT.md, metrics.json, predictions, figures
-docs/                 web app screenshot, Final_Project_Report.pdf and its builder (final_report/)
+docs/                 web app screenshot, Final_Project_Report.pdf and its builder (final_report/), Project_Presentation.pptx
 tests/                pytest suite
 ```
 
