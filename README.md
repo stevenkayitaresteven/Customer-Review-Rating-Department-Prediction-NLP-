@@ -82,26 +82,35 @@ python -m review_nlp train
 ### 3. Point the backend at your MySQL database
 
 **a. Create a MySQL user for the app (once).** Skip this if you already have a MySQL user and password
-you want to use. On Ubuntu, install the server if needed (`sudo apt install mysql-server`), open the
-MySQL shell as the administrator with `sudo mysql`, and run these lines with a password of your choice:
+you want to use. On Ubuntu, install the server if needed (`sudo apt install mysql-server`) and open the
+MySQL shell as the administrator:
 
-```sql
-CREATE DATABASE IF NOT EXISTS review_nlp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'review_app'@'localhost' IDENTIFIED BY 'choose-a-password';
-GRANT ALL PRIVILEGES ON review_nlp.* TO 'review_app'@'localhost';
-EXIT;
+```bash
+sudo mysql
 ```
 
-If `sudo mysql` answers `ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password:
-NO)`, your MySQL root account has a password. Log in with `mysql -u root -p` and that password or, on
-Ubuntu and Debian, with the system's maintenance account, which needs no MySQL password:
+If that answers `ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)`,
+your MySQL root account has a password. On Ubuntu and Debian, log in with the system's maintenance
+account instead, which needs no MySQL password:
 
 ```bash
 sudo mysql --defaults-file=/etc/mysql/debian.cnf
 ```
 
-If MySQL answers that the password does not satisfy the policy, choose a longer one with upper- and
-lower-case letters, digits and a symbol.
+At the `mysql>` prompt, run these lines, replacing `YOUR_PASSWORD` with a password of your own. Many
+Ubuntu installs check passwords: use at least 8 characters with a capital letter, a lower-case letter,
+a digit and a symbol, and no spaces or quotes.
+
+```sql
+CREATE DATABASE IF NOT EXISTS review_nlp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'review_app'@'localhost' IDENTIFIED BY 'YOUR_PASSWORD';
+GRANT ALL PRIVILEGES ON review_nlp.* TO 'review_app'@'localhost';
+EXIT;
+```
+
+`ERROR 1819 (HY000): Your password does not satisfy the current policy requirements` means the password
+is too simple, and the `ERROR 1410` that then follows on the `GRANT` line only means the user was not
+created: run the `CREATE USER` and `GRANT` lines again with a stronger password.
 
 **b. Write that user and password in a credentials file.** Copy the template, then open the copy in a
 text editor:
@@ -114,14 +123,14 @@ cp db_credentials.example.env db_credentials.env
 nano db_credentials.env
 ```
 
-Replace the example user and password with your own, save, and close the editor (in nano: Ctrl+O,
-Enter, Ctrl+X). These lines belong in the file; typing them in the terminal does not change it.
+Replace the example user and password with your own (the password you chose in step a), save, and
+close the editor (in nano: Ctrl+O, Enter, Ctrl+X). These lines belong in the file; typing them in the terminal does not change it.
 
 ```text
 MYSQL_HOST=localhost
 MYSQL_PORT=3306
 MYSQL_USER=review_app
-MYSQL_PASSWORD=choose-a-password
+MYSQL_PASSWORD=YOUR_PASSWORD
 MYSQL_DATABASE=review_nlp
 ```
 
