@@ -67,7 +67,30 @@ def cmd_generate(args) -> None:
     print(f"Wrote {len(df)} reviews to {args.out}")
 
 
+def cmd_download_amazon(args) -> None:
+    from .data.amazon import download_sample
+
+    download_sample(args.out, categories=args.categories, per_category=args.per_category, scan_lines=args.scan_lines, seed=args.seed)
+
+
 def cmd_train(args) -> None:
+    from .train_amazon import train_amazon
+
+    train_amazon(
+        sample_path=args.sample,
+        gold_path=args.gold,
+        model_path=args.model,
+        reports_dir=args.reports,
+        seed=args.seed,
+        cv_rows=args.cv_rows,
+        n_synthetic=args.n_synthetic,
+        compare_training_data=not args.no_compare,
+        download=not args.no_download,
+        max_reviews=args.max_reviews,
+    )
+
+
+def cmd_train_synthetic(args) -> None:
     from .train import train_and_evaluate
 
     train_and_evaluate(
@@ -137,15 +160,38 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default="data/synthetic_reviews.csv")
     p.set_defaults(func=cmd_generate)
 
-    p = sub.add_parser("train", help="train, evaluate and write reports/REPORT.md")
+    from .data.amazon import DEFAULT_CATEGORIES, DEFAULT_GOLD_PATH, DEFAULT_SAMPLE_PATH
+
+    p = sub.add_parser("download-amazon", help="download the Amazon Reviews 2023 sample used for training")
+    p.add_argument("--out", default=DEFAULT_SAMPLE_PATH)
+    p.add_argument("--categories", nargs="+", default=list(DEFAULT_CATEGORIES))
+    p.add_argument("--per-category", type=int, default=5000)
+    p.add_argument("--scan-lines", type=int, default=60000, help="reviews streamed per category before sampling")
+    p.add_argument("--seed", type=int, default=42)
+    p.set_defaults(func=cmd_download_amazon)
+
+    p = sub.add_parser("train", help="train on Amazon reviews, evaluate, write reports/TRAINING_REPORT.md")
+    p.add_argument("--sample", default=DEFAULT_SAMPLE_PATH, help="Amazon sample CSV (downloaded if missing)")
+    p.add_argument("--gold", default=DEFAULT_GOLD_PATH, help="hand-labelled Amazon evaluation labels")
+    p.add_argument("--model", default=DEFAULT_MODEL)
+    p.add_argument("--reports", default="reports")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--cv-rows", type=int, default=12000, help="training reviews used for cross-validated tuning")
+    p.add_argument("--n-synthetic", type=int, default=8000, help="synthetic reviews for the training-data comparison")
+    p.add_argument("--no-compare", action="store_true", help="skip the synthetic / combined training-data comparison")
+    p.add_argument("--no-download", action="store_true", help="fail instead of downloading a missing sample")
+    p.add_argument("--max-reviews", type=int, default=None, help="use only this many reviews (quick runs)")
+    p.set_defaults(func=cmd_train)
+
+    p = sub.add_parser("train-synthetic", help="first prototype: train on generated synthetic reviews")
     p.add_argument("--data", help="labelled CSV/JSONL; omit to generate synthetic data")
     p.add_argument("--n", type=int, default=8000, help="synthetic reviews to generate")
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--model", default=DEFAULT_MODEL)
-    p.add_argument("--reports", default="reports")
+    p.add_argument("--model", default="models/review_analyzer_synthetic.joblib")
+    p.add_argument("--reports", default="reports/synthetic_prototype")
     p.add_argument("--save-data", default="data/synthetic_reviews.csv")
     p.add_argument("--no-ablation", action="store_true", help="skip the feature/classifier ablation")
-    p.set_defaults(func=cmd_train)
+    p.set_defaults(func=cmd_train_synthetic)
 
     p = sub.add_parser("evaluate", help="score a trained model on a labelled file")
     p.add_argument("--data", required=True)

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import inspect
 import json
+import warnings
 from collections import defaultdict
 from pathlib import Path
 from typing import Iterable, Sequence
@@ -42,15 +43,26 @@ from .taxonomy import CUSTOMER_SERVICE, DEPARTMENTS, GENERAL, ISSUE_KEYS, ISSUES
 _LR_PARAMS = inspect.signature(LogisticRegression).parameters
 
 
-def make_logreg(C: float = 1.0, class_weight=None, max_iter: int = 3000) -> LogisticRegression:
+def make_logreg(
+    C: float = 1.0, class_weight=None, max_iter: int = 3000, solver: str = "lbfgs", tol: float = 1e-4
+) -> LogisticRegression:
     """Version-proof L2 logistic regression.
 
     scikit-learn 1.10 replaced ``C`` with ``alpha = 1 / C``; older releases
-    only know ``C``.
+    only know ``C``. ``solver="liblinear"`` is much faster for the binary
+    one-vs-rest heads on large sparse inputs.
     """
+    kwargs = dict(class_weight=class_weight, max_iter=max_iter, solver=solver, tol=tol)
     if "alpha" in _LR_PARAMS:
-        return LogisticRegression(alpha=1.0 / C, class_weight=class_weight, max_iter=max_iter)
-    return LogisticRegression(C=C, class_weight=class_weight, max_iter=max_iter)
+        return LogisticRegression(alpha=1.0 / C, **kwargs)
+    return LogisticRegression(C=C, **kwargs)
+
+
+def regularization_grid(Cs) -> dict:
+    """Grid-search values for the regularisation parameter of this scikit-learn version."""
+    if "alpha" in _LR_PARAMS:
+        return {"alpha": [1.0 / c for c in Cs]}
+    return {"C": list(Cs)}
 
 
 def _labels(value) -> list[str]:
@@ -93,6 +105,12 @@ class ReviewAnalyzer:
         discrepancy_threshold: int = 2,
         primary_margin: float = 0.5,
         consistency_rules: bool = True,
+        rating_class_weight: str | dict | None = None,
+        feedback_class_weight: str | dict | None = None,
+        stem: bool = False,
+        tol: float = 1e-4,
+        multilabel_solver: str = "lbfgs",
+        multilabel_tol: float = 1e-4,
     ):
         if issue_mode not in {"hybrid", "model", "rules"}:
             raise ValueError("issue_mode must be 'hybrid', 'model' or 'rules'")
@@ -109,6 +127,12 @@ class ReviewAnalyzer:
         self.discrepancy_threshold = discrepancy_threshold
         self.primary_margin = primary_margin
         self.consistency_rules = consistency_rules
+        self.rating_class_weight = rating_class_weight
+        self.feedback_class_weight = feedback_class_weight
+        self.stem = stem
+        self.tol = tol
+        self.multilabel_solver = multilabel_solver
+        self.multilabel_tol = multilabel_tol
         self.rules_ = RuleBasedIssueExtractor()
         self.version = __version__
 
@@ -117,31 +141,34 @@ class ReviewAnalyzer:
         """Train every head for which ``df`` has labels.
 
         ``df`` needs a ``text`` column; ``rating``, ``feedback_type``,
-        ``departments`` and ``issues`` are optional. The aspect model is
+        ``departments`` and ``issues`` are optional (rows with a missing
+        ``rating`` / ``feedback_type`` are left out of that head). The aspect model is
         trained from ``segments`` (generator output) or from the explicit
         ``clause_texts`` / ``clause_labels``; without either it falls back to
         keyword matching.
         """
         texts = df["text"].astype(str).tolist()
-        self.text_features_ = build_features(use_sentiment=False).fit(texts)
-        self.sentiment_features_ = Pipeline([("extract", SentimentFeatures()), ("scale", StandardScaler())]).fit(texts)
-        X_text, X_full = self._featurize(texts)
+        X_text, X_full = self.fit_features(texts)
 
         self.rating_clf_ = None
         if "rating" in df and df["rating"].notna().any():
             mask = df["rating"].notna().to_numpy()
-            self.rating_clf_ = make_logreg(self.C_rating).fit(X_full[mask], df.loc[mask, "rating"].astype(int))
+            self.rating_clf_ = make_logreg(self.C_rating, class_weight=self.rating_class_weight, tol=self.tol).fit(
+                X_full[mask], df.loc[mask, "rating"].astype(int)
+            )
 
         self.feedback_clf_ = None
         if "feedback_type" in df and df["feedback_type"].notna().any():
             mask = df["feedback_type"].notna().to_numpy()
-            self.feedback_clf_ = make_logreg(self.C_feedback).fit(X_full[mask], df.loc[mask, "feedback_type"])
+            self.feedback_clf_ = make_logreg(self.C_feedback, class_weight=self.feedback_class_weight, tol=self.tol).fit(
+                X_full[mask], df.loc[mask, "feedback_type"]
+            )
 
         self.department_mlb_ = MultiLabelBinarizer(classes=list(DEPARTMENTS))
         self.department_clf_ = None
         if "departments" in df:
             Y = self.department_mlb_.fit_transform(df["departments"].apply(_labels))
-            self.department_clf_ = OneVsRestClassifier(make_logreg(self.C_department)).fit(X_text, Y)
+            self.department_clf_ = OneVsRestClassifier(self._binary_logreg(self.C_department)).fit(X_text, Y)
         else:
             self.department_mlb_.fit([])
 
@@ -149,7 +176,9 @@ class ReviewAnalyzer:
         self.issue_clf_ = None
         if "issues" in df:
             Y = self.issue_mlb_.fit_transform(df["issues"].apply(_labels))
-            self.issue_clf_ = OneVsRestClassifier(make_logreg(self.C_issue)).fit(X_text, Y)
+            with warnings.catch_warnings():  # issues that never occur in the training data are always predicted absent
+                warnings.filterwarnings("ignore", message="Label not .* is present in all training examples")
+                self.issue_clf_ = OneVsRestClassifier(self._binary_logreg(self.C_issue)).fit(X_text, Y)
         else:
             self.issue_mlb_.fit([])
 
@@ -160,12 +189,25 @@ class ReviewAnalyzer:
             self.aspect_clf_ = Pipeline(
                 [
                     ("features", FeatureUnion([("word", word_tfidf(min_df=1)), ("char", char_tfidf(min_df=2))])),
-                    ("clf", make_logreg(self.C_aspect)),
+                    ("clf", make_logreg(self.C_aspect, tol=self.tol)),
                 ]
             ).fit(list(clause_texts), list(clause_labels))
         return self
 
+    def _binary_logreg(self, C: float) -> LogisticRegression:
+        # The one-vs-rest heads see rare positives; a loose tolerance stops them early and they
+        # under-predict (issue micro-F1 0.21 at tol=1e-3 vs 0.31 at 1e-4 on 8k Amazon reviews).
+        tol = getattr(self, "multilabel_tol", getattr(self, "tol", 1e-4))
+        return make_logreg(C, solver=getattr(self, "multilabel_solver", "lbfgs"), tol=tol)
+
     # ------------------------------------------------------------- features
+    def fit_features(self, texts: Sequence[str]):
+        """Fit the shared representation on ``texts`` and return ``(X_text, X_full)``."""
+        texts = [str(t) for t in texts]
+        self.text_features_ = build_features(use_sentiment=False, stem=getattr(self, "stem", False)).fit(texts)
+        self.sentiment_features_ = Pipeline([("extract", SentimentFeatures()), ("scale", StandardScaler())]).fit(texts)
+        return self._featurize(texts)
+
     def _featurize(self, texts: Sequence[str]):
         X_text = self.text_features_.transform(texts)
         X_sent = self.sentiment_features_.transform(texts) * self.sentiment_weight
