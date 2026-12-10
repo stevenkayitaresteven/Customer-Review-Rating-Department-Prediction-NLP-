@@ -1,0 +1,23 @@
+{
+  "date": "December 10, 2026",
+  "example": {
+    "rating": "1/5 (expected value 2.65; probabilities 1★ 35%, 3★ 28%); flagged because the customer gave 5 stars",
+    "department": "Primary: Delivery; involved: Delivery, Customer Service, Product",
+    "feedback": "Mixed (95%)",
+    "issues": "Late delivery (“delivery was late”), Slow response (“customer service took a long time to respond”)",
+    "notes": [
+      "Department, feedback type and issues match the expected output, and each issue comes with the words that support it. The rating of 1 star is harsher than the text deserves: the probability is split between 1 star (35%) and 3 stars (28%), and the expected value of 2.65 is the better reading. Because the customer gave 5 stars, the review is flagged as a mismatch between text and stars, which is what the project set out to detect."
+    ]
+  },
+  "error_analysis": [
+    "The model over-predicts <i>mixed</i>: it finds most truly mixed reviews, but fewer than half of its <i>mixed</i> predictions are right. The errors fall into three groups. (1) Positive reviews that mention a problem that was solved, or give advice (“go one size down”, “I would suggest to dry clean”), are read as mixed. (2) Negative reviews that open with praise (“great concept … unfortunately it's not very usable”), or that carry 4 stars despite a negative text, are also read as mixed. (3) Mixed reviews whose complaint is mild, such as sizing, are read as positive. Groups (1) and (2) fit how the clause features work: a clause with negative words pulls a review towards mixed, whatever role that clause plays in the review."
+  ],
+  "components": [
+    "<b>Issues.</b> The rule engine does most of the work. The learned issue classifier is precise but finds few issues on its own (recall 0.16), because it was trained on labels that the rules produced and mostly repeats them; combining the two adds only +0.014 micro-F1 over the rules alone.",
+    "<b>Departments.</b> The classifier clearly beats a plain keyword lexicon on Amazon reviews (micro-F1 0.842 vs. 0.676), and the clause-level aspect model adds a little more (0.854). On the short hand-written service reviews the order reverses (lexicon 0.788 vs. 0.667), because service departments are rare in Amazon product reviews and the classifier learned little about them.",
+    "<b>Consistency rules</b> for the feedback type changed 2 predictions on the hand-labelled Amazon reviews, fixing both (macro-F1 0.704 → 0.720)."
+  ],
+  "training_data": [
+    "Training on Amazon reviews is what makes the rating work on real reviews: the rating error halves (MAE 0.53 vs. 1.05 stars) and feedback type and departments improve clearly. The synthetic reviews, written around service complaints, are slightly better on the hand-labelled primary department (0.688 vs. 0.669) and issues (0.547 vs. 0.532), and much better on the short hand-written service reviews (primary department 0.78 vs. 0.52). Adding them to the Amazon reviews did not improve feedback type (0.686 vs. 0.720), so the final model is trained on the Amazon reviews only, as the project plan specified."
+  ]
+}

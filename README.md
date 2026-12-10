@@ -47,7 +47,7 @@ A small web app does the four predictions for a review you type and **saves ever
 database**: the frontend is a plain HTML/JS page (`frontend/`), the backend a FastAPI service
 (`backend/`) that loads the trained model and writes to MySQL with SQLAlchemy.
 
-![Web app: a review with 5 stars analysed as 2/5 from the text, mixed feedback, routed to Delivery, issues Late delivery and Slow response, saved to MySQL, and the table of saved reviews below](docs/web_app.png)
+![Web app: a review with 5 stars analysed as 1/5 from the text, mixed feedback, routed to Delivery, issues Late delivery and Slow response, saved to MySQL, and the table of saved reviews below](docs/web_app.png)
 
 ### 1. Install
 
@@ -253,7 +253,8 @@ column and whichever of these labels you have:
 
 ## Results
 
-Full report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
+Final project report (PDF, 11 pages): [`docs/Final_Project_Report.pdf`](docs/Final_Project_Report.pdf).
+Training report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
 cross-validation curves and per-class plots in [`reports/figures/`](reports/figures/) and every number in
 `reports/metrics.json`. Reproduce with `python -m review_nlp train` (seed 42).
 
@@ -321,7 +322,7 @@ data/
   gold_amazon.jsonl   160 hand-labelled Amazon reviews (ids and labels only)
   gold_dev.jsonl, gold_holdout.jsonl   hand-written service reviews from the prototype
 reports/              TRAINING_REPORT.md, metrics.json, predictions, figures
-docs/                 screenshots and the final project report (PDF)
+docs/                 web app screenshot, Final_Project_Report.pdf and its builder (final_report/)
 tests/                pytest suite
 ```
 
