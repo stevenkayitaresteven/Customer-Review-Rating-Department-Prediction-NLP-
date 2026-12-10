@@ -39,6 +39,35 @@ Aspects (clause-level):
 The five stars hide two complaints. The text shows that Delivery should act first, with Customer
 Service close behind, and the Product team gets praise.
 
+## Interactive demo
+
+Type a review and see the four predictions update as you type: the rating from the text, the
+feedback type, the department to route it to and the issues raised, with the words behind each issue
+highlighted.
+
+![Web demo analysing the review "The product is excellent, but delivery was late and customer service took a long time to respond" with 5 stars given: 3/5 from the text, mixed feedback, routed to Delivery, issues Slow response and Late delivery, and a star/text mismatch warning](docs/demo.png)
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python -m review_nlp demo
+```
+
+Then open http://127.0.0.1:7860. `python app.py` does the same. If there is no trained model in
+`models/` yet, the demo trains one first, which takes a few minutes. Options:
+
+- `--model PATH` loads a different saved model.
+- `--port 8080` and `--host 0.0.0.0` change where it listens.
+- `--share` also prints a temporary public `gradio.live` link you can send to someone.
+
+Under the input box you can also set the stars the customer gave, which turns on the star/text mismatch
+warning, and pick one of the example reviews. Two collapsible panels show the clause-by-clause reading
+(department and sentiment of each part of the review) and the raw JSON from `ReviewAnalyzer.analyze`.
+The demo is built with [Gradio](https://www.gradio.app/), and `app.py` also works as the entry point of a
+Hugging Face Space.
+
 ---
 
 ## Quick start
@@ -233,14 +262,17 @@ review_nlp/
   evaluation.py      metrics (accuracy, macro-F1, MAE, QWK, multi-label P/R/F1) and plots
   experiments.py     evaluation runner, star baselines, rules-vs-model, ablation
   train.py           end-to-end training + Markdown report
-  cli.py             `python -m review_nlp {generate,train,evaluate,predict,batch}`
+  cli.py             `python -m review_nlp {generate,train,evaluate,predict,batch,demo}`
+  demo.py            Gradio web demo (type a review, see the analysis)
   data/generator.py  synthetic labelled review generator
   data/io.py         CSV/JSONL loading with list-valued label columns
 data/
   gold_dev.jsonl       64 hand-labelled reviews (development)
   gold_holdout.jsonl   50 hand-labelled reviews (final, untouched)
 reports/             REPORT.md, metrics.json, per-set predictions, figures
-tests/               pytest suite (unit, model, CLI and doctests)
+docs/demo.png        screenshot of the web demo
+app.py               web demo launcher (`python app.py`, Hugging Face Spaces entry point)
+tests/               pytest suite (unit, model, CLI, demo and doctests)
 ```
 
 ## Tests
@@ -251,7 +283,7 @@ pip install pytest && python -m pytest
 
 The suite covers every issue rule plus negated and out-of-scope cases, the sentiment rules, the
 generator's label consistency, the spec example end to end, save/load, batch vs. single prediction, the
-CLI, and the module doctests.
+CLI, the demo's view logic, and the module doctests.
 
 ## Limitations and next steps
 

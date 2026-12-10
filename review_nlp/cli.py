@@ -118,6 +118,12 @@ def cmd_batch(args) -> None:
     print(out["primary_department"].value_counts().rename("primary department").to_string())
 
 
+def cmd_demo(args) -> None:
+    from .demo import launch
+
+    launch(args.model, host=args.host, port=args.port, share=args.share)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m review_nlp",
@@ -161,7 +167,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--stars-column", default="stars_given")
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.set_defaults(func=cmd_batch)
+
+    p = sub.add_parser("demo", help="web demo: type a review and see the analysis (needs gradio)")
+    add_demo_arguments(p)
+    p.set_defaults(func=cmd_demo)
     return parser
+
+
+def add_demo_arguments(parser: argparse.ArgumentParser) -> None:
+    """Options shared by `review-nlp demo` and `python app.py`."""
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="saved model (trained automatically if missing)")
+    parser.add_argument("--host", default=None, help="interface to bind, e.g. 0.0.0.0 (default 127.0.0.1)")
+    parser.add_argument("--port", type=int, default=None, help="port to serve on (default 7860)")
+    parser.add_argument("--share", action="store_true", help="also create a temporary public gradio.live link")
 
 
 def main(argv: list[str] | None = None) -> None:
