@@ -47,7 +47,16 @@ A small web app does the four predictions for a review you type and **saves ever
 database**: the frontend is a plain HTML/JS page (`frontend/`), the backend a FastAPI service
 (`backend/`) that loads the trained model and writes to MySQL with SQLAlchemy.
 
-![Web app: a review with 5 stars analysed as 1/5 from the text, mixed feedback, routed to Delivery, issues Late delivery and Slow response, saved to MySQL, and the table of saved reviews below](docs/web_app.png)
+The page is deliberately minimal. At first it shows only a cursor button in the middle of the screen;
+click it and it opens into a review box with an **Analyze** button on its right. Press Analyze (or
+Enter) and the four predictions appear in a table, and the analysis is saved in MySQL. The API still
+takes the stars the customer gave (`stars` in `POST /api/reviews`) and lists what is stored
+(`GET /api/reviews`, `GET /api/stats`).
+
+<p>
+  <img src="docs/web_app_start.png" width="38%" alt="The web app at first: a single teal cursor button in the middle of an empty page">
+  <img src="docs/web_app.png" width="52%" alt="The web app after a review: the review box with the Analyze button, and a result table with rating 1/5, departments Delivery, Customer Service and Product, feedback Mixed, issues Late delivery and Slow response, saved to MySQL">
+</p>
 
 ### 1. Install
 
@@ -253,7 +262,7 @@ column and whichever of these labels you have:
 
 ## Results
 
-Final project report (PDF, 12 pages): [`docs/Final_Project_Report.pdf`](docs/Final_Project_Report.pdf).
+Final project report (PDF, 11 pages): [`docs/Final_Project_Report.pdf`](docs/Final_Project_Report.pdf).
 Presentation (PowerPoint, 7 slides, with speaker notes): [`docs/Project_Presentation.pptx`](docs/Project_Presentation.pptx).
 Training report: [`reports/TRAINING_REPORT.md`](reports/TRAINING_REPORT.md), with confusion matrices,
 cross-validation curves and per-class plots in [`reports/figures/`](reports/figures/) and every number in
@@ -323,7 +332,7 @@ data/
   gold_amazon.jsonl   160 hand-labelled Amazon reviews (ids and labels only)
   gold_dev.jsonl, gold_holdout.jsonl   hand-written service reviews from the prototype
 reports/              TRAINING_REPORT.md, metrics.json, predictions, figures
-docs/                 web app screenshot, Final_Project_Report.pdf and its builder (final_report/), Project_Presentation.pptx
+docs/                 web app screenshots, Final_Project_Report.pdf and its builder (final_report/), Project_Presentation.pptx
 tests/                pytest suite
 ```
 

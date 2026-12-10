@@ -340,17 +340,19 @@ if comp["training_data"]:
 
 # --------------------------------------------------------------------------- 9 system
 WEB_FIG = (
-    f'<figure><img src="{rel("docs/web_app.png")}" style="width:88%"><figcaption>The web app after analysing the example review '
-    "from the proposal (the review is stored in MySQL and listed under “Saved in MySQL”)</figcaption></figure>"
+    f'<figure><img src="{rel("docs/web_app.png")}" style="width:66%"><figcaption>The web app after analysing the example review '
+    "from the proposal; the analysis is saved in MySQL. At first the page shows only the round cursor button, which opens into the review box.</figcaption></figure>"
     if (REPO / "docs/web_app.png").exists() else ""
 )
 P(f"""
 <h2>9. Demo System: Web App with MySQL Storage</h2>
-<p>The final step of the plan was a demo. A user types a review (and optionally the stars given) in a web page; the
-backend runs the trained model and stores the review and the four predictions in a MySQL database; the page shows the
-analysis and the latest stored reviews.</p>
+<p>The final step of the plan was a demo. The web page starts with a single cursor button; clicking it opens a review
+box, and pressing Analyze sends the review to the backend, which runs the trained model and stores the review and the four
+predictions in a MySQL database. The page then shows the predictions in a table. The API also accepts the stars the customer
+gave and lists the stored reviews.</p>
+{WEB_FIG}
 <div class="arch">
- <div class="node"><b>Frontend</b>HTML / CSS / JavaScript page: review box, optional stars, results, table of saved reviews</div>
+ <div class="node"><b>Frontend</b>HTML / CSS / JavaScript page: a cursor button that opens a review box, then a result table</div>
  <div class="link"><span>&#8644;</span>JSON over HTTP</div>
  <div class="node"><b>Backend (FastAPI)</b>POST /api/reviews analyses and stores; GET /api/reviews, /api/stats, /api/health</div>
  <div class="link"><span>&#8644;</span>analyze()</div>
@@ -358,7 +360,6 @@ analysis and the latest stored reviews.</p>
  <div class="link"><span>&#8644;</span>SQLAlchemy</div>
  <div class="node db"><b>MySQL database</b>review_analyses, review_departments, review_issues</div>
 </div>
-{WEB_FIG}
 <p>Database credentials are read from a file the user chooses (<code>python -m backend --db-config &lt;file&gt;</code>), never from
 the code, and the backend creates the tables on start-up. Each analysis is stored as one row in <code>review_analyses</code> (text,
 stars, predicted rating, mismatch flag, feedback type, primary department, departments, issues, full JSON result) plus one row per
@@ -415,8 +416,8 @@ the labelling functions, above all issues they do not recognise.</li>
 <li>Amazon product reviews rarely discuss customer service, returns or the website, so those departments have few training
 and evaluation examples.</li>
 <li>The hand-labelled set has one annotator; a second annotator would allow an agreement measure.</li>
-<li>The aspect model gives each clause one department. A clause that names two (“Great quality blender and a fair price”, in
-the screenshot of Section 9) is credited to one of them only, here Billing &amp; Payments rather than Product.</li>
+<li>The aspect model gives each clause one department. A clause that names two (“Great quality blender and a fair price”)
+is credited to one of them only, here Billing &amp; Payments rather than Product, so that review's primary department is wrong.</li>
 <li>The rating head can be over-confident at the extremes: the example review of Section 9.1 is rated 1 star although its
 expected value is 2.65 and 3 stars has almost as much probability.</li>
 <li>Next steps: label more real reviews; fine-tune a transformer encoder (e.g. DistilBERT) as a multi-task model and compare
